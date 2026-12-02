@@ -1,0 +1,33 @@
+{
+ "schema": "papex-object-check/v1",
+ "title": "The best known 5-colour weak Schur colouring",
+ "task": {
+  "problem": "weak-schur-numbers",
+  "slug": "weak-schur-5-colours"
+ },
+ "family": "sum-free-colouring",
+ "params": {
+  "colours": 5,
+  "weak": true
+ },
+ "checkerSha256": "0x0142755348a81d7cb99520d967a9b935ddbebdb005d1970ff5d7b666fb580806",
+ "score": "207",
+ "bound": "WS(5) >= 207",
+ "object": {
+  "sha256": "0x73a0bc3757385f44dc54850f365bb55c30dd6c76fe5e1f973f8cba1c9b31dcf7",
+  "bytes": 441
+ },
+ "source": {
+  "url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/aa448a3749962cc4052ce579683e9d4f7542d89d/certificates/weak-schur/weak-schur-5-lower-207.txt",
+  "sha256": "0xe35bcbb75659616a3be80e6d572b1e3ec010cecdc8a7d8f3043226417b47f463",
+  "bytes": 210,
+  "format": "colour-digits"
+ },
+ "credit": {
+  "by": "F. Rowley",
+  "on": "2025-08-29",
+  "in": "a colouring of 1 to 207 in 5 colours, posted as a comment on OEIS A072842",
+  "url": "https://oeis.org/A072842",
+  "file": "Leaps in Bounds, certificates/weak-schur/weak-schur-5-lower-207.txt at commit aa448a37 (MIT License, Copyright (c) 2025 Daniel Munro)"
+ }
+}

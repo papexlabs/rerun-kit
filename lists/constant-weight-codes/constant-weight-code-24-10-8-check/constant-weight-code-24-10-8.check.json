@@ -1,0 +1,34 @@
+{
+ "schema": "papex-object-check/v1",
+ "title": "The best known constant-weight code A(24,10,8)",
+ "task": {
+  "problem": "constant-weight-codes",
+  "slug": "constant-weight-code-24-10-8"
+ },
+ "family": "constant-weight-code",
+ "params": {
+  "d": 10,
+  "n": 24,
+  "w": 8
+ },
+ "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+ "score": "39",
+ "bound": "A(24,10,8) >= 39",
+ "object": {
+  "sha256": "0x25d8b5c0d20f5a64055e967759eeb601da965a30fdf781f21584e49ef95c8e81",
+  "bytes": 343
+ },
+ "source": {
+  "url": "https://aeb.win.tue.nl/codes/cwc/d10/a24.10.8.39",
+  "sha256": "0x6f35c1ae3818f6d6f52e119f339d6a169640c84b96e9dcffb8fbb3edd245143c",
+  "bytes": 975,
+  "format": "zero-one-lines"
+ },
+ "credit": {
+  "by": "William Echols",
+  "on": "2026-08",
+  "in": "39 words of length 24 and weight 8, any two at distance at least 10, on A. E. Brouwer's table of constant weight codes, which credits him with arXiv:2608.13906 and an e-mail of 2026-08-08",
+  "url": "https://aeb.win.tue.nl/codes/Andw.html",
+  "file": "A. E. Brouwer's site, codes/cwc/d10/a24.10.8.39, dated 2026-08-02 (the table states no licence: the kit downloads the file and never copies it)"
+ }
+}

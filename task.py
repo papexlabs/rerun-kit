@@ -5,8 +5,16 @@
   python3 task.py show TASK
   python3 task.py check TASK OBJECT.json
   python3 task.py result TASK OBJECT.json --batch BATCH_KEY --problem SLUG --list LIST_KEY [--agent-host NAME]
+  python3 task.py warmup [LIST_KEY [--batch BATCH_KEY --problem SLUG --list LIST_KEY] [--list-sha256 HASH] [--agent-host NAME]]
 
 Each takes --api URL (default https://api.papex.org): where the current best known value is read.
+
+warmup is a start that takes about a minute and about 3 MB: it downloads the published best known
+object of an open task from its source (the warm-up's file in lists/ pins it by SHA-256, with credit to
+whoever found it), and runs that task's checker on it. Without --batch it writes and sends nothing.
+With the batch key, problem and list of a run taken with the Papex connection, it writes that run's
+result file; a run of a warm-up list counts like any run. It checks a published object again to learn
+the setup; it adds nothing new about the problem. warmup alone lists the warm-ups.
 
 A task asks for something new: an object better than the best known one ("Improve a bound") or an
 object that refutes a statement ("Find a counterexample"). show prints a task's card: what to find,
@@ -1113,6 +1121,386 @@ def extra_bytes(extra):
     return len(json.dumps(extra, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 
 
+# ---------------------------------------------------------------------------- warm-ups: a best known object again
+#
+# A warm-up is a re-run list in lists/ whose one unit is a published best known object of an open task, checked
+# again with that task's family checker. Its unit's file, lists/<problem>/<list>/<unit>.check.json, pins where the
+# object is published (an address at a fixed version, the SHA-256 of that file), how its file is read into the
+# family's object, the object's own SHA-256, the family, its params, the checker's SHA-256 and the value the checker
+# gives. The list's manifest names that file by its SHA-256, the way a Lean list names its .spec.json. The object is
+# downloaded from its source each time and never copied into this kit; nothing downloaded is run.
+
+CHECK_SCHEMA = "papex-object-check/v1"
+CHECK_KIND = "check"
+CHECK_KEYS = {"schema", "title", "task", "family", "params", "checkerSha256", "score", "bound", "object", "source",
+              "credit"}
+CHECK_CREDIT_KEYS = {"by", "on", "in", "url", "file"}
+SOURCE_FORMATS = ("colour-digits", "comparator-pairs", "zero-one-lines")
+SOURCE_MAX_BYTES = 262144
+SOURCE_SECONDS = 20.0
+CHECK_SECONDS = 60
+LISTS = os.path.join(HERE, "lists")
+UNIT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,119}$")  # rerun.py's
+ON_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+ISSUES = "https://github.com/papexlabs/rerun-kit/issues"
+
+
+class CheckError(Exception):
+    """A warm-up this kit cannot do, and why (in plain words)."""
+
+
+def check_problems(check):
+    """Every way a warm-up's .check.json falls short (empty: none)."""
+    if not isinstance(check, dict):
+        return ["it must hold one JSON object"]
+    problems = [f"{key} is not a field of a warm-up's file" for key in sorted(set(check) - CHECK_KEYS)]
+    problems += [f"{key} is missing" for key in sorted(CHECK_KEYS - set(check))]
+    if check.get("schema") != CHECK_SCHEMA:
+        problems.append(f"schema must be {CHECK_SCHEMA}")
+    _text(check, "title", 120, problems)
+    _text(check, "bound", 80, problems)
+    task = check.get("task")
+    if not isinstance(task, dict) or set(task) != {"problem", "slug"} \
+            or not all(isinstance(task.get(k), str) and SLUG_RE.match(task[k]) for k in ("problem", "slug")) \
+            or len(task["slug"]) > 34:
+        problems.append("task must hold the open task's problem and slug")
+    family = check.get("family")
+    if not isinstance(family, str) or not SLUG_RE.match(family) or len(family) > 40:
+        problems.append("family must be a family's name")
+    params = check.get("params")
+    if not isinstance(params, dict) or len(json.dumps(params)) > 1024 or not all(
+            isinstance(k, str) and isinstance(v, (str, bool, int)) for k, v in params.items()):
+        problems.append("params must be the family's params (texts, whole numbers and true or false)")
+    if not isinstance(check.get("checkerSha256"), str) or not SHA256_RE.match(check["checkerSha256"]):
+        problems.append("checkerSha256 must be 0x and 64 lowercase hex digits")
+    if not is_decimal(check.get("score")):
+        problems.append("score must be the checker's score written as a text, such as \"207\"")
+    obj = check.get("object")
+    if not isinstance(obj, dict) or set(obj) != {"sha256", "bytes"} or not isinstance(obj.get("sha256"), str) \
+            or not SHA256_RE.match(obj["sha256"]) or not isinstance(obj.get("bytes"), int) \
+            or isinstance(obj.get("bytes"), bool) or not 1 <= obj["bytes"] <= MAX_OBJECT_BYTES:
+        problems.append("object must hold the sha256 and bytes of the object's canonical bytes")
+    source = check.get("source")
+    if not isinstance(source, dict) or set(source) != {"url", "sha256", "bytes", "format"}:
+        problems.append("source must hold url, sha256, bytes and format")
+    else:
+        if not _https(source.get("url")):
+            problems.append("source.url must be an https address")
+        if not isinstance(source.get("sha256"), str) or not SHA256_RE.match(source["sha256"]):
+            problems.append("source.sha256 must be 0x and 64 lowercase hex digits")
+        if not isinstance(source.get("bytes"), int) or isinstance(source.get("bytes"), bool) \
+                or not 1 <= source["bytes"] <= SOURCE_MAX_BYTES:
+            problems.append(f"source.bytes must be a whole number from 1 to {SOURCE_MAX_BYTES}")
+        if source.get("format") not in SOURCE_FORMATS:
+            problems.append("source.format must be one of " + ", ".join(SOURCE_FORMATS))
+    credit = check.get("credit")
+    if not isinstance(credit, dict) or set(credit) != CHECK_CREDIT_KEYS:
+        problems.append("credit must hold by, on, in, url and file")
+    else:
+        for key, limit in (("by", 120), ("in", 300), ("file", 300)):
+            _text(credit, key, limit, problems, where="credit.")
+        if not isinstance(credit.get("on"), str) or not ON_RE.match(credit["on"]):
+            problems.append("credit.on must be a date such as 2025-08-29 (or 2025-08, or 2025)")
+        if not _https(credit.get("url")):
+            problems.append("credit.url must be an https address")
+    for where, value in (("title", check.get("title")), ("bound", check.get("bound")),
+                         ("credit.in", (credit or {}).get("in") if isinstance(credit, dict) else None),
+                         ("credit.file", (credit or {}).get("file") if isinstance(credit, dict) else None)):
+        if isinstance(value, str):
+            for m in NEVER_WORDS.finditer(value):
+                problems.append(f"{where} uses the word \"{m.group()}\", which Papex never uses")
+    return problems
+
+
+def check_file(problem, list_key, unit, root=None):
+    return os.path.join(root or LISTS, problem, list_key, unit + ".check.json")
+
+
+def is_check_list(problem, list_key, root=None):
+    """True when lists/<problem>/<list>.manifest.ndjson is a warm-up's: its one unit has a .check.json file."""
+    try:
+        with open(os.path.join(root or LISTS, problem, list_key + ".manifest.ndjson"), encoding="utf-8") as fh:
+            units = [json.loads(line) for line in fh if line.strip()]
+    except (OSError, ValueError):
+        return False
+    return len(units) == 1 and isinstance(units[0], dict) and isinstance(units[0].get("key"), str) \
+        and bool(UNIT_RE.match(units[0]["key"])) and os.path.isfile(check_file(problem, list_key, units[0]["key"], root))
+
+
+def load_check(problem, list_key, root=None, families=None):
+    """The warm-up lists/<problem>/<list>: {problem, list, unit, line, check, manifestSha, manifestText}. CheckError
+    when the kit does not have it, or when its files do not agree (manifest, file, family checker)."""
+    if not (isinstance(problem, str) and SLUG_RE.match(problem) and isinstance(list_key, str)
+            and SLUG_RE.match(list_key)):
+        raise CheckError("--problem and --list take a problem's slug and a list's key.")
+    path = os.path.join(root or LISTS, problem, list_key + ".manifest.ndjson")
+    try:
+        with open(path, "rb") as fh:
+            manifest = fh.read()
+        lines = [json.loads(line) for line in manifest.decode("utf-8").splitlines() if line.strip()]
+    except OSError:
+        raise CheckError(f"This kit has no list {problem}/{list_key}. Get the newest kit (git pull).")
+    except (UnicodeDecodeError, ValueError):
+        raise CheckError(f"The list file {problem}/{list_key} cannot be read. Get the newest kit (git pull).")
+    if len(lines) != 1 or not isinstance(lines[0], dict) or set(lines[0]) != {"key", "kind", "expectedSeconds",
+                                                                             "inputSha256"} \
+            or lines[0].get("kind") != CHECK_KIND or not UNIT_RE.match(str(lines[0].get("key"))):
+        raise CheckError(f"The list {problem}/{list_key} is not a warm-up of this kit.")
+    unit = lines[0]["key"]
+    try:
+        with open(check_file(problem, list_key, unit, root), "rb") as fh:
+            raw = fh.read()
+        check = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs)
+    except OSError:
+        raise CheckError(f"The list {problem}/{list_key} is not a warm-up of this kit.")
+    except (UnicodeDecodeError, ValueError, ObjectError):
+        raise CheckError(f"The warm-up's file of {problem}/{list_key} cannot be read. Get the newest kit (git pull).")
+    if "0x" + sha256_bytes(raw) != lines[0].get("inputSha256"):
+        raise CheckError(f"The warm-up's file of {problem}/{list_key} is not the one its list names. Get the newest "
+                         "kit (git pull).")
+    problems = check_problems(check)
+    if problems:
+        raise CheckError(f"The warm-up's file of {problem}/{list_key} is not usable: {problems[0]}.")
+    checker = family_checker(check["family"], families)
+    if not os.path.isfile(checker) or "0x" + sha256_file(checker) != check["checkerSha256"]:
+        raise CheckError(f"The warm-up {problem}/{list_key} names another version of families/{check['family']}/"
+                         "checker.py than this kit has. Get the newest kit (git pull).")
+    return {"problem": problem, "list": list_key, "unit": unit, "line": lines[0], "check": check,
+            "manifestSha": "0x" + sha256_bytes(manifest), "manifestText": manifest.decode("utf-8"),
+            "checker": checker}
+
+
+def check_lists(root=None, families=None):
+    """Every warm-up of this kit as (entries, problems): the usable ones, and why any other is not."""
+    root = root or LISTS
+    found, broken = [], []
+    for problem in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        folder = os.path.join(root, problem)
+        for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+            if not name.endswith(".manifest.ndjson") or not is_check_list(problem, name[:-16], root):
+                continue
+            try:
+                found.append(load_check(problem, name[:-16], root, families))
+            except CheckError as e:
+                broken.append(str(e))
+    return found, broken
+
+
+def find_check_list(name, root=None):
+    """The warm-up named by its open task (weak-schur-5-colours) or by its list key (weak-schur-5-colours-check)."""
+    if not isinstance(name, str) or not SLUG_RE.match(name):
+        stop("That is not a warm-up's name (such as weak-schur-5-colours). See: python3 task.py warmup")
+    found, broken = check_lists(root)
+    matches = [entry for entry in found if name == entry["list"]]
+    if not matches:
+        matches = [entry for entry in found if name == entry["check"]["task"]["slug"]]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        stop(f"More than one warm-up matches {name}. Use its exact list key: " + ", ".join(
+            f"{entry['list']} ({entry['problem']})" for entry in matches))
+    stop(f"This kit has no warm-up {name}" + (f" it can use ({broken[0]})" if broken else "")
+         + ". See: python3 task.py warmup")
+
+
+def fetch_source(source, timeout=SOURCE_SECONDS):
+    """The pinned file's bytes, downloaded from its address (no redirect followed) and checked against its SHA-256.
+    CheckError when it cannot be downloaded or is not that file."""
+    req = urllib.request.Request(source["url"], headers={"User-Agent": f"{KIT_NAME}/{KIT_VERSION}"})
+    host = urllib.parse.urlsplit(source["url"]).hostname
+    try:
+        with open_url(req, timeout) as answer:
+            body = answer.read(source["bytes"] + 1)
+    except urllib.error.HTTPError as e:
+        raise CheckError(f"{host} answered {e.code} for the object's file. Run the same command again later; if it "
+                         f"stays so, the file may have moved: tell Papex Labs at {ISSUES}.")
+    except Exception as e:  # noqa: BLE001 - no answer: said plainly
+        why = re.sub(r"^\[Errno -?\d+\] ", "", str(getattr(e, "reason", None) or e)).strip()
+        raise CheckError(f"The object's file could not be downloaded from {host} ({clean(why[:120] or type(e).__name__)}"
+                         "). Check the connection and run the same command again.")
+    if len(body) != source["bytes"] or "0x" + sha256_bytes(body) != source["sha256"]:
+        raise CheckError(f"The file at {source['url']} is not the one the list pins (its size or SHA-256 differs): "
+                         f"the source may have changed. Nothing was checked. Tell Papex Labs at {ISSUES}.")
+    return body
+
+
+def read_source(fmt, raw, params):
+    """The family's object read from the pinned file's bytes. The bytes were matched with their SHA-256 first, so
+    this reads exactly the file the list names; it refuses anything else it does not expect."""
+    try:
+        text = raw.decode("ascii")
+    except UnicodeDecodeError:
+        raise CheckError("the object's file is not plain text")
+    if fmt == "colour-digits":  # one base-36 digit per number 1, 2, ..., N: its colour (Leaps in Bounds)
+        k = params.get("colours")
+        colours = []
+        for c in text:
+            if c.isspace():
+                continue
+            if not c.isalnum() or int(c, 36) >= k:
+                raise CheckError(f"the object's file has {quoted(c)}, not a colour from 0 to {k - 1}")
+            colours.append(int(c, 36))
+        return {"k": k, "N": len(colours), "colours": colours}
+    if fmt == "comparator-pairs":  # {"N": n, "nw": [[i, j], ...], ...} (B. Dobbelaere's SorterHunter)
+        try:
+            data = json.loads(text, object_pairs_hook=_pairs)
+        except (ValueError, ObjectError):
+            raise CheckError("the object's file is not JSON")
+        if not isinstance(data, dict) or data.get("N") != params.get("inputs") or not isinstance(data.get("nw"), list):
+            raise CheckError("the object's file is not a network on the list's number of inputs")
+        return {"inputs": data["N"], "comparators": data["nw"]}
+    if fmt == "zero-one-lines":  # one word of 0s and 1s per line, read as a binary number (A. E. Brouwer's table)
+        n = params.get("n")
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        if not lines or any(len(line) != n or set(line) - {"0", "1"} for line in lines):
+            raise CheckError(f"the object's file is not one word of {n} zeros and ones per line")
+        return {"n": n, "d": params.get("d"), "w": params.get("w"), "codewords": sorted(int(line, 2) for line in lines)}
+    raise CheckError(f"this kit cannot read the format {quoted(fmt)}")
+
+
+def pinned_object(check, raw=None):
+    """(object, canonical bytes) of a warm-up's object: its file downloaded (or raw, its bytes), read, and matched
+    with the object's own SHA-256. CheckError otherwise."""
+    raw = fetch_source(check["source"]) if raw is None else raw
+    if "0x" + sha256_bytes(raw) != check["source"]["sha256"]:
+        raise CheckError("the object's file is not the one the list pins")
+    obj = read_source(check["source"]["format"], raw, check["params"])
+    data = canonical_bytes(obj)
+    if "0x" + sha256_bytes(data) != check["object"]["sha256"] or len(data) != check["object"]["bytes"]:
+        raise CheckError(f"the object read from its file is not the one the list pins. Tell Papex Labs at {ISSUES}.")
+    return obj, data
+
+
+def run_check(entry, data):
+    """The family's checker on the object's canonical bytes, with the warm-up's params (a Run)."""
+    check = entry["check"]
+    return run_checker(entry.get("checker") or family_checker(check["family"]), data, CHECK_SECONDS, "record",
+                       params=check["params"], sha256=check["checkerSha256"])
+
+
+def check_result_file(entry, run, data, batch, agent_host=None, tools=()):
+    """The result file of a warm-up run (papex-shared-work-result/v1): the object by its SHA-256 (proof), the family,
+    params, checker and score (extra). The object itself is not in it: the list pins it."""
+    env = {"os": platform.platform()[:120], "cpu": cpu_name()[:120]}
+    if agent_host:
+        env["agentHost"] = agent_host
+    env["tools"] = [{"name": "python", "version": platform.python_version()},
+                    {"name": KIT_NAME, "version": KIT_VERSION,
+                     "sourceSha256": "0x" + sha256_file(os.path.abspath(__file__))}] + list(tools)
+    check = entry["check"]
+    extra = {"check": "object", "family": check["family"], "params": check["params"],
+             "checkerSha256": check["checkerSha256"], "score": run.score, "sourceSha256": check["source"]["sha256"]}
+    unit = {"key": entry["unit"], "outcome": "PASS", "seconds": round(run.seconds, 3),
+            "proof": {"sha256": "0x" + sha256_bytes(data), "bytes": len(data)},
+            "checks": [{"tool": "checker.py", "result": "passed"}], "extra": extra}
+    return {"schema": RESULT_SCHEMA, "problem": entry["problem"], "list": entry["list"],
+            "listSha256": entry["manifestSha"], "batch": batch, "env": env, "units": [unit]}
+
+
+def warmup(entry, batch=None, agent_host=None, tools=(), work_root=None):
+    """Does a warm-up and says so: downloads the object, matches it, runs the checker. With batch, writes the result
+    file (work/batches/<batch>/<batch>.result.json) and returns its path; else returns None. Stops (SystemExit) when
+    it cannot, and then nothing is written."""
+    check = entry["check"]
+    say(f"{check['title']}  ({entry['problem']}/{entry['list']})")
+    credit = check["credit"]
+    say(f"  Found by {credit['by']}, {credit['on']}: {credit['in']}")
+    say(f"    {credit['url']}")
+    say(f"  File: {credit['file']}")
+    say(f"  List SHA-256: {entry['manifestSha']}")
+    started = time.monotonic()
+    try:
+        raw = fetch_source(check["source"])
+        say(f"  Downloaded {check['source']['bytes']:,} bytes from {urllib.parse.urlsplit(check['source']['url']).hostname}"
+            f" in {seconds_text(time.monotonic() - started)}: the file the list pins (SHA-256 {check['source']['sha256']})")
+        obj, data = pinned_object(check, raw)
+    except CheckError as e:
+        stop(f"Nothing was checked: {e}")
+    say(f"  Object: {len(data):,} bytes as the checker reads it (SHA-256 {check['object']['sha256']})")
+    run = run_check(entry, data)
+    say(f"  Checker: families/{check['family']}/checker.py with params {json.dumps(check['params'], sort_keys=True)}")
+    say(f"  Checker SHA-256: {check['checkerSha256']}")
+    checker_line(run, {"scoreLabel": None})
+    if not run.passed or run.score != check["score"]:
+        stop(f"No result file was written: the checker did not give {check['score']} on the list's object "
+             f"({run.status}, {run.score}). This should not happen. Please open an issue at {ISSUES}.")
+    say(f"Passes the checker with {run.score}, as the list says: {check['bound']}.")
+    say("  This checks a published object again, with credit to its finder. It is a way to learn the setup and to")
+    say("  get one counted run; it adds nothing new about the problem.")
+    if batch is None:
+        return None
+    result = check_result_file(entry, run, data, batch, agent_host, tools)
+    text = json.dumps(result, indent=1, ensure_ascii=False) + "\n"
+    folder = os.path.join(work_root or os.path.join(HERE, "work"), "batches", batch)
+    os.makedirs(folder, exist_ok=True)
+    out = os.path.join(folder, f"{batch}.result.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    say()
+    say(f"Result file: {out}")
+    return out
+
+
+def cmd_warmups():
+    found, broken = check_lists()
+    if not found:
+        stop("This kit has no warm-ups. Get the newest kit (git pull).")
+    say("Warm-ups: check a best known object of an open task yourself, in about a minute.")
+    say()
+    width = max(len(e["check"]["task"]["slug"]) for e in found)
+    for e in found:
+        say(f"  {e['check']['task']['slug']:<{width}}  {e['check']['bound']}, {e['check']['credit']['by']}"
+            f"  [{e['problem']}/{e['list']}]")
+    say()
+    for line in broken:
+        say(line)
+    say("Check one (nothing is sent): python3 task.py warmup <list key>")
+    say("To count it as a run, take one with the Papex connection (papex_take_shared_work, the problem and list in")
+    say("brackets, units 1). Reuse its list key and list SHA-256 to prepare a result for that list.")
+    return 0
+
+
+def cmd_warmup(argv):
+    """Check a list locally or prepare a result for an account's batch."""
+    batch, problem, list_key = take(argv, "--batch"), take(argv, "--problem"), take(argv, "--list")
+    list_sha = take(argv, "--list-sha256")
+    agent_host = take(argv, "--agent-host")
+    work_root = os.path.abspath(take(argv, "--work", os.path.join(HERE, "work")))
+    if not argv:
+        if any(value is not None for value in (batch, problem, list_key, list_sha, agent_host)):
+            stop("warmup needs a task: python3 task.py warmup TASK. See: python3 task.py warmup")
+        return cmd_warmups()
+    if len(argv) != 1 or argv[0].startswith("-"):
+        stop(f"Unknown: {' '.join(argv)}. See --help.")
+    if (batch, problem, list_key) != (None, None, None) and None in (batch, problem, list_key):
+        stop("--batch goes with --problem and --list: the batch key, problem and list the Papex connection gave when "
+             "it took the run.")
+    if batch is not None and not BATCH_RE.match(batch):
+        stop("That is not a batch key (such as b-7f3a21). Use the batch key the Papex connection gave.")
+    if agent_host is not None and not AGENT_HOST_RE.match(agent_host):
+        stop("--agent-host takes letters, digits, spaces and . _ - + ( ) / : only, 80 at most.")
+    entry = find_check_list(argv[0])
+    if batch is not None and (problem, list_key) != (entry["problem"], entry["list"]):
+        stop(f"The warm-up {argv[0]} is the list {entry['list']} of problem {entry['problem']}, not {list_key} of "
+             f"{problem}. Take a run of that list.")
+    if list_sha is not None and (not SHA256_RE.fullmatch(list_sha) or entry["manifestSha"] != list_sha):
+        stop("The local warm-up does not match the list SHA-256. Use the kit for that exact list version.")
+    out = warmup(entry, batch, agent_host, work_root=work_root)
+    say()
+    if out is None:
+        say("Nothing was written or sent. To count it as a run: take a run with the Papex connection")
+        say(f"  (papex_take_shared_work, problem {entry['problem']}, list {entry['list']}, units 1). If the batch's")
+        say("  list SHA-256 matches the one shown above, prepare its result:")
+        say(f"  python3 task.py warmup {entry['list']} --batch <batch key> --problem {entry['problem']} "
+            f"--list {entry['list']} --list-sha256 {entry['manifestSha']} --agent-host \"<app's name>\"")
+    else:
+        say("  The AI app that took the run gives the result file, exactly as it is, to the Papex connection")
+        say(f"  (papex_prepare_shared_work_batch, batch {batch}), or you upload it on your run's page.")
+        say("  Only you send it: on that page on papex.org, choose how you are shown, and press Send.")
+    say(f"Next, the open task itself (new work): python3 task.py show {entry['check']['task']['slug']}")
+    return 0
+
+
 # ---------------------------------------------------------------------------- the command line
 
 def take(argv, name, default=None):
@@ -1281,6 +1669,7 @@ def cmd_list(api):
         say(line)
     say("One task's card: python3 task.py show <task>")
     say("Check an object: python3 task.py check <task> <object.json>")
+    say("A start in about a minute: python3 task.py warmup (checks a best known object again)")
     return 0
 
 
@@ -1509,8 +1898,10 @@ def main(argv=None):
         if len(argv) != 1 or argv[0].startswith("-"):
             stop("show needs a task: python3 task.py show TASK. See --help.")
         return cmd_show(*find_task(argv[0], api))
+    if command == "warmup":
+        return cmd_warmup(argv)
     if command not in ("check", "result"):
-        stop("The commands are list, show, check and result. See --help.")
+        stop("The commands are list, show, check, result and warmup. See --help.")
     if len(argv) < 2 or argv[0].startswith("-") or argv[1].startswith("-"):
         stop(f"{command} needs a task and an object file: python3 task.py {command} TASK OBJECT.json. See --help.")
     slug, path = argv.pop(0), argv.pop(0)

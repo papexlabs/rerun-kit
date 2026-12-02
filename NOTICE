@@ -28,6 +28,13 @@ hold objects copied from other sources, under the sources' licences:
 5. OEIS A388850 (The OEIS Foundation, CC BY-SA 4.0): the start a(15) = 52629641927627 of the interval in
    tasks/erdos-382-wide-bad-interval/best_known.json; its factorizations were computed for this kit.
 
+6. The warm-ups (lists/weak-schur-numbers/, lists/sorting-networks/, lists/constant-weight-codes/) copy no
+   object: each names where its object is published and who found it, and the kit downloads it at run time:
+   F. Rowley's colouring of 1..207 (OEIS A072842, 2025) from Leaps in Bounds (item 2's licence); a 13-input
+   sorting network of Bert Dobbelaere's SorterHunter program from his SorterHunter repository (item 1's
+   licence); William Echols's code A(24,10,8) >= 39 from A. E. Brouwer's table of constant weight codes
+   (https://aeb.win.tue.nl/codes/Andw.html), which states no licence.
+
 Licences: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · CC BY-SA 4.0
 https://creativecommons.org/licenses/by-sa/4.0/ · Apache License 2.0 https://www.apache.org/licenses/LICENSE-2.0 ·
 the MIT License of items 1 and 2:

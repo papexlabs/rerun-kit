@@ -44,6 +44,11 @@ with --plain it prints plain lines instead; both say the same.
 A passing run shows that Lean accepts a proof of the sentence in the list's statement file, on your
 computer. It is not peer review, and it does not say that the sentence is the problem.
 
+A warm-up list (its unit's file in lists/ is a .check.json) takes about a minute and about 3 MB: the
+kit downloads one published best known object of an open task from its source, checks that it is
+the file the list pins (SHA-256), and runs that task's checker on it (task.py does this part; see
+python3 task.py warmup). All three commands above take such a list; --docker is not needed for it.
+
 Needs Python 3.9 or later, git and curl, on macOS or Linux (on Windows: WSL). See README.md.
 """
 
@@ -1448,6 +1453,83 @@ def write_batch(work_root, batch_key, problem, list_key):
     return path
 
 
+_TASK_KIT = []
+
+
+def task_kit():
+    """task.py next to this file, loaded once as a module: a warm-up list is done by its code (the family checker,
+    run in its own process with limits), whichever way the run was started."""
+    if not _TASK_KIT:
+        before = sys.dont_write_bytecode
+        try:
+            sys.dont_write_bytecode = True
+            spec = importlib.util.spec_from_file_location("papex_task_kit", os.path.join(HERE, "task.py"))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+        finally:
+            sys.dont_write_bytecode = before
+        _TASK_KIT.append(module)
+    return _TASK_KIT[0]
+
+
+def warmup_of(batch):
+    """(task.py, the warm-up) when the batch's list is a warm-up of this kit (its one unit has a .check.json file,
+    task.py's papex-object-check/v1), else None: a Lean list, read as before."""
+    problem, list_key = str(batch.get("problem")), str(batch.get("list"))
+    if not SLUG_RE.match(problem) or not SLUG_RE.match(list_key):
+        return None
+    folder = os.path.join(LISTS, problem, list_key)
+    if not os.path.isfile(folder + ".manifest.ndjson") or not os.path.isdir(folder) \
+            or not any(name.endswith(".check.json") for name in os.listdir(folder)):
+        return None  # a Lean list (or none): task.py is not even loaded
+    tk = task_kit()
+    if not tk.is_check_list(problem, list_key, LISTS):
+        return None
+    try:
+        entry = tk.load_check(problem, list_key, LISTS)
+    except tk.CheckError as e:
+        stop(str(e))
+    if entry["manifestSha"] != batch.get("listSha256"):
+        stop(f"The list file {problem}/{list_key} is not the one Papex froze. Get the newest kit (git pull) and run the "
+             "same command again.")
+    if [str(u.get("key")) for u in batch["units"] if isinstance(u, dict)] != [entry["unit"]]:
+        stop(f"The batch names a unit that is not the list's one unit, {entry['unit']}.")
+    return tk, entry
+
+
+def run_warmup(tk, entry, batch, kit, taken, agent_host, use_docker, work_root):
+    """A warm-up list run by this kit's three ways (--key, BATCH_FILE, --batch): task.py checks the pinned object
+    and writes the result file in the same place; with --key it is sent to the run's page as after a Lean run."""
+    global UI
+    drawn = not isinstance(UI, Plain)
+    if drawn:  # the drawn run is a Lean build's; a check of a published object prints task.py's plain lines
+        UI.close()
+        UI = Plain()
+        if kit:
+            say("With the key the kit asks Papex what to run, says when it is done, and sends the result")
+            say("file at the end. Nothing else leaves this computer.")
+            say()
+    if use_docker:
+        say("--docker is not needed here: this list runs only the kit's own checker on a downloaded file, and runs")
+        say("nothing it downloads. It runs without Docker.")
+    quiet = {"said": False}
+    if kit:
+        kit.progress(0, quiet)
+    tool = {"name": KIT_NAME, "version": KIT_VERSION, "sourceSha256": "0x" + sha256_file(os.path.abspath(__file__))}
+    result_path = tk.warmup(entry, batch["batch"], agent_host, tools=[tool], work_root=work_root)
+    if kit:
+        kit.progress(1, quiet)
+        send_result(kit, result_path)
+    elif taken is not None:
+        say("  The AI app that took the run gives the result file, exactly as it is, to the Papex connection")
+        say(f"  (papex_prepare_shared_work_batch, batch {batch['batch']}), or you upload it on your run's page.")
+        say("  Only you send it: on that page on papex.org, choose how you are shown, and press Send.")
+    else:
+        say("  Upload it on your run's page on papex.org, choose how you are shown, and send it.")
+    say(f"Next, the open task itself (new work): python3 task.py show {entry['check']['task']['slug']}")
+    return 0
+
+
 def send_result(kit, path):
     with open(path, "rb") as fh:
         body = fh.read()
@@ -1622,6 +1704,9 @@ def main(argv=None):
     if batch.get("schema") != BATCH_SCHEMA or not BATCH_RE.match(str(batch.get("batch"))) \
             or not isinstance(batch.get("units"), list) or not batch["units"]:
         stop("That is not a Papex batch file.")
+    warm = warmup_of(batch)
+    if warm is not None:
+        return run_warmup(*warm, batch, kit, taken, agent_host, use_docker, work_root)
     batch_key = batch["batch"]
     folder = os.path.join(batches_dir(work_root), batch_key)
     os.makedirs(folder, exist_ok=True)

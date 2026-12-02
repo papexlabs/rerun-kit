@@ -130,6 +130,46 @@ hand. Papex Labs runs it as a hosted task that Papex's server starts when a run 
 | Erdős problem 824 | `lean-rerun-v1` | The Lean proof in `daizisheng/erdos-824` at `b4b7099b`: a lower bound for the number of coprime pairs with equal sum of divisors, **assuming** a hypothesis on primes p with smooth p + 1. The hypothesis is not proved; the problem is open. |
 | Collatz conjecture | `lean-rerun-first-passage-v1` | The Lean proof in `shaikidris/FirstPassageLinearTransport-Palomar` at `dcd32c0f`: polylogarithmic descent for almost all Collatz orbits in natural density, within logarithmically many steps. It is about almost all orbits; the conjecture is open. |
 
+## Warm-ups
+
+A warm-up takes about a minute and about 3 MB. The kit downloads one published best known object of an
+open task from where it is published, checks that it is the file the list pins (SHA-256), and runs that
+task's checker on it. Papex Labs downloads the same file and runs the same checker before your run is
+accepted. A run of a warm-up counts like any other run, so it is a way to learn the setup (the kit, the
+Papex connection, sending a run) before the open tasks, which take days. It checks a published object
+again, with credit to whoever found it; it adds nothing new about the problem, and it is not a review of
+anyone's work.
+
+| Problem | List | Object | Found by |
+|---|---|---|---|
+| Weak Schur numbers | `weak-schur-5-colours-check` | a colouring of 1 to 207 in 5 colours: WS(5) ≥ 207 | F. Rowley, 2025 (a comment on OEIS A072842; file from Leaps in Bounds) |
+| Sorting networks | `sorting-network-13-size-check` | a network that sorts 13 inputs with 45 comparators | Bert Dobbelaere's SorterHunter program (his SorterHunter repository, 2022) |
+| Constant-weight codes | `constant-weight-code-24-10-8-check` | 39 words of length 24 and weight 8, any two at distance at least 10: A(24,10,8) ≥ 39 | William Echols, 2026 (A. E. Brouwer's table of constant weight codes) |
+
+```
+python3 task.py warmup                       # the warm-ups
+python3 task.py warmup weak-schur-5-colours-check  # check one; nothing is written or sent
+```
+
+To count it as a run, press "Run it yourself" on the list's page and run the command the page gives
+(`python3 rerun.py --key <kit key>`), or let an AI app take the run with `papex_take_shared_work` and
+run `python3 rerun.py --batch <batch key> --problem <problem> --list <list> --agent-host "<app's name>"`
+(`python3 task.py warmup <list key>` takes the same options, plus `--list-sha256` from the batch to
+check the exact manifest before preparing the result). All of them write the same result file; with
+`--key` the kit sends it to your run's page, and you send it from there. `--docker` is not needed.
+
+The object is downloaded each time and never copied into this kit. A warm-up's file,
+`lists/<problem>/<list>/<unit>.check.json`, pins the object's address at a fixed version, the SHA-256 of
+that file and of the object read from it, the family, its params, the checker's SHA-256, the value, and
+who found it; the list's manifest names that file by its SHA-256.
+
+Papex Labs prepares new lists with `python3 tools/prepare_warmups.py`. The default run reads
+`tools/warmup-candidates.json`, checks source and checker hashes and reports eligible or blocked entries
+without writing files. Supply another candidate JSON file to prepare more lists with the same families.
+Use `--write` to create missing kit manifests and admin request bodies under `work/warmup-publisher/`.
+Run it again to confirm the outputs are unchanged. For changed inputs, give the candidate a new `listKey`.
+The command prepares files locally. Opening a list uses the existing admin list, manifest and open steps.
+
 ## Open tasks
 
 An open task asks for something new on an open problem: an object better than the best known one

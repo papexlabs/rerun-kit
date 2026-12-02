@@ -17,6 +17,7 @@ import importlib.util
 import io
 import json
 import os
+from pathlib import Path
 import shutil
 import socket
 import subprocess
@@ -46,6 +47,7 @@ lint = load("task_lint_under_test", os.path.join(KIT, "tools", "task_lint.py"))
 publish_tool = load("publish_task_under_test", os.path.join(KIT, "tools", "publish_task.py"))
 pull_tool = load("pull_task_under_test", os.path.join(KIT, "tools", "pull_task.py"))
 importer = load("import_task_under_test", os.path.join(KIT, "tools", "import_task.py"))
+warmup_prep = load("warmup_prep_under_test", os.path.join(KIT, "tools", "prepare_warmups.py"))
 
 OUT = os.path.abspath(sys.argv[1])
 RUN = os.path.join(OUT, "task-tests-" + time.strftime("%Y%m%dT%H%M%S") + f"-py{sys.version_info[0]}{sys.version_info[1]}")
@@ -369,6 +371,7 @@ class StandIn:
         self.unreadable = set()  # list keys whose stored task cannot be read: verdicts answer 409
         self.verdict_down = {}  # batch key -> the status every verdict POST of that batch answers (500: broken)
         self.accepted_at = "2026-11-19T23:59:58Z"
+        self.files = {}  # address -> bytes: a warm-up's pinned file at its source (a status number: that answer)
 
     def add_list(self, problem, key, task, sha, state="OPEN", texts=None):
         self.lists[(problem, key)] = {"problem": problem, "key": key, "task": task, "sha": sha, "state": state,
@@ -401,6 +404,12 @@ class StandIn:
                               "auth": request.get_header("Authorization"),
                               "runnerToken": request.get_header("X-papex-runner-token")})
         seg = path.strip("/").split("/")
+        if request.full_url in self.files:
+            if isinstance(self.files[request.full_url], int):
+                self.fail(request, self.files[request.full_url], {"code": "SOURCE"})
+            if isinstance(self.files[request.full_url], Exception):
+                raise self.files[request.full_url]
+            return io.BytesIO(self.files[request.full_url])
         if path == "/api/shared-work/lists":
             if self.lists_down:
                 raise urllib.error.URLError("no network in the tests")
@@ -436,7 +445,7 @@ class StandIn:
             if body["outcome"] == "ACCEPTED" and (seg[4] in self.refuse_accept or l["state"] != "OPEN" or l["taskResult"]):
                 self.fail(request, 409, {"code": "SHARED_WORK_TASK_MOVED_ON", "message": "The task moved on"})
             batch["state"] = body["outcome"]
-            if body["outcome"] == "ACCEPTED":
+            if body["outcome"] == "ACCEPTED" and l["task"]:  # a warm-up's list holds no task and no taskResult
                 extra = json.loads(batch["resultText"])["units"][0]["extra"]
                 l["taskResult"] = {"score": extra["score"], "acceptedAt": self.accepted_at, "object": extra["object"],
                                    "objectSha256": "0x" + "ab" * 32}
@@ -1303,7 +1312,7 @@ case("Z1 past the time budget no checker starts: the task runs stay SUBMITTED, a
 p = stand_in()
 got, verdicts = hosted(p)
 case("Z5 nothing sent: one line says the runner ran and found nothing waiting", isinstance(got, dict)
-     and got["lines"] == ["nothing waiting: 0 sent runs in the queue, none to decide; read 4 re-run lists and 2 task "
+     and got["lines"] == ["nothing waiting: 0 sent runs in the queue, none to decide; read 7 re-run lists and 2 task "
                           "folders of this kit"], got)
 p = stand_in()
 p.unreadable.add("toy-pairs-r1")
@@ -1646,6 +1655,332 @@ case("M3 import_family.py refuses probe files named with ../ or an absolute path
      "folder is read or written",
      code == 1 and len([l for l in lines if "refused" in l]) == 3 and copied == ["cases.json", "p.json"]
      and open(outside).read() == '{"numbers": [1]}', [l for l in lines if "refused" in l])
+
+# ---------------------------------------------------------------------------- warm-ups (lists/…/<unit>.check.json)
+import re  # noqa: E402
+
+# Toy warm-ups only: WS(2) >= 8 with {1, 2, 4, 8} and {3, 5, 6, 7}, served by the stand-in as its "source". The three
+# real warm-ups download from their sources, which these cases never reach (tests/test_release.py --real does).
+WARM = os.path.join(RUN, "warm-lists")
+WS2 = b"0010111 0\n"  # the colours of 1..8 as base-36 digits; the space is read past
+WS2_URL = "https://source.invalid/ws2/at-a-commit/ws2.txt"
+WARM_KEY, WARM_PROBLEM, WARM_SLUG = "weak-schur-2-colours-check", "toy-problem", "weak-schur-2-colours"
+REAL_FAMILIES = os.path.join(KIT, "families")  # the cases above point kit.FAMILIES at the toy families
+
+
+def make_warmup(root=WARM, problem=WARM_PROBLEM, slug=WARM_SLUG, raw=WS2, edit=None, line_edit=None):
+    """A toy warm-up list in root: its .check.json and manifest, written as the kit's are. Returns its list key."""
+    obj = kit.read_source("colour-digits", raw, {"colours": 2})
+    data = kit.canonical_bytes(obj)
+    check = {"schema": kit.CHECK_SCHEMA, "title": "The toy 2-colour weak Schur colouring",
+             "task": {"problem": problem, "slug": slug}, "family": "sum-free-colouring",
+             "params": {"colours": 2, "weak": True},
+             "checkerSha256": "0x" + kit.sha256_file(kit.family_checker("sum-free-colouring", REAL_FAMILIES)), "score": "8",
+             "bound": "WS(2) >= 8", "object": {"sha256": "0x" + kit.sha256_bytes(data), "bytes": len(data)},
+             "source": {"url": WS2_URL, "sha256": "0x" + kit.sha256_bytes(raw), "bytes": len(raw),
+                        "format": "colour-digits"},
+             "credit": {"by": "a toy of the kit's tests", "on": "2026-11-27", "in": "made for these cases",
+                        "url": "https://source.invalid/ws2", "file": "served by the stand-in"}}
+    if edit:
+        edit(check)
+    text = (json.dumps(check, indent=1, ensure_ascii=False) + "\n").encode()
+    key = slug + "-check"
+    os.makedirs(os.path.join(root, problem, key), exist_ok=True)
+    with open(os.path.join(root, problem, key, slug + ".check.json"), "wb") as fh:
+        fh.write(text)
+    line = {"key": slug, "kind": "check", "expectedSeconds": 60, "inputSha256": "0x" + kit.sha256_bytes(text)}
+    if line_edit:
+        line_edit(line)
+    with open(os.path.join(root, problem, key + ".manifest.ndjson"), "w") as fh:
+        fh.write(json.dumps(line, separators=(",", ":")) + "\n")
+    return key
+
+
+make_warmup()
+warm_entry = kit.load_check(WARM_PROBLEM, WARM_KEY, WARM, REAL_FAMILIES)
+warm_obj, warm_data = kit.pinned_object(warm_entry["check"], WS2)
+
+
+def warm_papex(files=None):
+    p = StandIn()
+    p.files = {WS2_URL: WS2} if files is None else files
+    p.add_list(WARM_PROBLEM, WARM_KEY, None, warm_entry["manifestSha"])
+    return p
+
+
+def warm_cli(argv, p=None, root=WARM):
+    saved = kit.LISTS, kit.FAMILIES
+    kit.LISTS, kit.FAMILIES = root, REAL_FAMILIES
+    try:
+        with papex(p or warm_papex()):
+            return capture(kit.main, argv)
+    finally:
+        kit.LISTS, kit.FAMILIES = saved
+
+
+code, lines = warm_cli(["warmup"])
+case("WU1 task.py warmup lists the warm-ups: the task, the value and who found it, the problem and list",
+     code == 0 and any(WARM_SLUG in l and "WS(2) >= 8, a toy of the kit's tests" in l and WARM_KEY in l for l in lines),
+     [l for l in lines if WARM_SLUG in l])
+w = os.path.join(RUN, "warm-1")
+p = warm_papex()
+code, lines = warm_cli(["warmup", WARM_SLUG, "--work", w], p)
+case("WU2 task.py warmup TASK: downloads the pinned file, matches its SHA-256, runs the family's checker, names the "
+     "finder, says it adds nothing new; writes and sends nothing",
+     code == 0 and "Passes the checker with 8, as the list says: WS(2) >= 8." in lines
+     and f"  List SHA-256: {warm_entry['manifestSha']}" in lines
+     and f"  Checker SHA-256: {warm_entry['check']['checkerSha256']}" in lines
+     and any(l.startswith("  Found by a toy of the kit's tests, 2026-11-27") for l in lines)
+     and any("adds nothing new about the problem" in l for l in lines) and not os.path.exists(w)
+     and [r["method"] for r in p.requests] == ["GET"] and p.requests[0]["path"] == "/ws2/at-a-commit/ws2.txt"
+     and any("python3 task.py show weak-schur-2-colours" in l for l in lines), lines[-6:])
+code, lines = warm_cli(["warmup", WARM_KEY, "--batch", "b-0c0c0c", "--problem", WARM_PROBLEM, "--list", WARM_KEY,
+                        "--list-sha256", warm_entry["manifestSha"], "--agent-host", "Test app", "--work", w])
+made = os.path.join(w, "batches", "b-0c0c0c", "b-0c0c0c.result.json")
+res = json.load(open(made)) if os.path.exists(made) else {}
+u = (res.get("units") or [{}])[0]
+case("WU3 with --batch (and the list key as the name): the result file names the list, its sha256, the unit, the "
+     "object by its SHA-256 only, the family, params, checker and score; nothing is sent",
+     code == 0 and res.get("list") == WARM_KEY and res.get("listSha256") == warm_entry["manifestSha"]
+     and u.get("key") == WARM_SLUG and u.get("outcome") == "PASS"
+     and u.get("proof") == {"sha256": "0x" + kit.sha256_bytes(warm_data), "bytes": len(warm_data)}
+     and u.get("extra") == {"check": "object", "family": "sum-free-colouring", "params": {"colours": 2, "weak": True},
+                            "checkerSha256": warm_entry["check"]["checkerSha256"], "score": "8",
+                            "sourceSha256": warm_entry["check"]["source"]["sha256"]}
+     and res["env"]["agentHost"] == "Test app" and res["env"]["tools"][1]["name"] == "papex-task-kit"
+     and "object" not in u["extra"], u)
+for label, argv, expect in [
+        ("WU4 --batch with another list", ["warmup", WARM_SLUG, "--batch", "b-0c0c0d", "--problem", WARM_PROBLEM, "--list",
+                                           "other-check"], "is the list weak-schur-2-colours-check"),
+        ("WU5 --batch without --problem and --list", ["warmup", WARM_SLUG, "--batch", "b-0c0c0d"], "--batch goes with"),
+        ("WU6 a warm-up this kit does not have", ["warmup", "no-such-task"], "This kit has no warm-up no-such-task")]:
+    code, lines = warm_cli(argv + ["--work", w])
+    case(label + ": stops, writes nothing", isinstance(code, str) and expect in code
+         and not os.path.exists(os.path.join(w, "batches", "b-0c0c0d")), code)
+for label, files, expect in [
+        ("WU7 the file at the source changed (other bytes)", {WS2_URL: b"00101111\n "}, "is not the one the list pins"),
+        ("WU8 the source answers 404", {WS2_URL: 404}, "answered 404"),
+        ("WU9 the source cannot be reached", {WS2_URL: urllib.error.URLError("no network in the tests")},
+         "could not be downloaded")]:
+    code, lines = warm_cli(["warmup", WARM_SLUG, "--batch", "b-0c0c0e", "--problem", WARM_PROBLEM, "--list", WARM_KEY,
+                            "--work", w], warm_papex(files))
+    case(label + ": Nothing was checked, no result file", isinstance(code, str) and code.startswith("Nothing was checked")
+         and expect in code and not os.path.exists(os.path.join(w, "batches", "b-0c0c0e")), code)
+
+bad_root = os.path.join(RUN, "warm-broken")
+k_hash = make_warmup(bad_root, slug="toy-hash", line_edit=lambda l: l.update(inputSha256="0x" + "0" * 64))
+k_sha = make_warmup(bad_root, slug="toy-sha", edit=lambda c: c.update(checkerSha256="0x" + "1" * 64))
+k_word = make_warmup(bad_root, slug="toy-word", edit=lambda c: c.update(title="The record colouring"))
+k_val = make_warmup(bad_root, slug="toy-value", edit=lambda c: c.update(score="9"))
+val_root = os.path.join(RUN, "warm-value")
+make_warmup(val_root, slug="toy-value", edit=lambda c: c.update(score="9"))
+errs = {}
+for key in (k_hash, k_sha, k_word):
+    try:
+        kit.load_check(WARM_PROBLEM, key, bad_root, REAL_FAMILIES)
+    except kit.CheckError as e:
+        errs[key] = str(e)
+found, broken = kit.check_lists(bad_root, REAL_FAMILIES)
+case("WU10 a warm-up whose files do not agree is refused: its file is not the one the manifest names, another checker "
+     "version, a word Papex never uses; check_lists keeps the usable ones and says why the others are not",
+     "is not the one its list names" in errs.get(k_hash, "") and "another version of families" in errs.get(k_sha, "")
+     and "record" in errs.get(k_word, "") and [e["list"] for e in found] == [k_val] and len(broken) == 3, errs)
+code, lines = warm_cli(["warmup", "toy-value", "--batch", "b-0c0c0f", "--problem", WARM_PROBLEM, "--list", k_val,
+                        "--work", w], root=bad_root)
+case("WU11 a list whose pinned value is not the checker's: the kit stops, says to open an issue, writes nothing",
+     isinstance(code, str) and "did not give 9" in code and "open an issue" in code
+     and not os.path.exists(os.path.join(w, "batches", "b-0c0c0f")), code)
+
+real, real_broken = kit.check_lists(families=REAL_FAMILIES)
+bodies = {e["list"]: warmup_prep.publisher_body(e["problem"], e["list"], e["check"]) for e in real}
+body_ok = all(b.get("problemSlug") == e["problem"] and b.get("listKey") == e["list"] and b.get("mode") == "RERUN"
+              and b.get("kinds") == [{"key": "check", "label": "Check", "shortLabel": "Check", "expectedSeconds": 60,
+                                      "allowedOutcomes": ["PASS"]}] and b.get("maxBatchUnits") == 1
+              and "task" not in (b.get("howTo") or {}) and b.get("resultLine", "").startswith("Result: ")
+              and len(b.get("description", "")) <= 300 and len(b.get("title", "")) <= 200
+              and e["check"]["credit"]["by"] in b.get("description", "")
+              and b["howTo"]["commands"] == [warmup_prep.CLONE_COMMAND, f"python3 task.py warmup {e['list']}"]
+              and not kit.NEVER_WORDS.search(json.dumps(b)) and not re.search(r"\b(game|audit)", json.dumps(b), re.I)
+              for e, b in ((e, bodies[e["list"]]) for e in real))
+case("WU12 the kit's three warm-ups load (manifest, file, family checker agree), each re-checks a task of a family in "
+     "this kit, and the preparation tool supplies the admin create body and public commands",
+     sorted(e["list"] for e in real) == ["constant-weight-code-24-10-8-check", "sorting-network-13-size-check",
+                                         "weak-schur-5-colours-check"] and not real_broken
+     and all(e["list"] == e["check"]["task"]["slug"] + "-check" and e["line"]["expectedSeconds"] == 60 for e in real)
+     and body_ok,
+     [(e["list"], e["manifestSha"][:12]) for e in real] + real_broken)
+
+warm_prep_root = Path(RUN, "warm-prep")
+warm_prep_lists = warm_prep_root / "lists"
+warm_prep_output = warm_prep_root / "publisher"
+candidate = dict(warm_entry["check"])
+candidate.pop("schema")
+candidate.pop("object")
+candidate["source"] = {key: value for key, value in candidate["source"].items() if key != "format"}
+second = {**candidate, "task": {"problem": "another-problem", "slug": "another-weak-schur-job"}}
+conflict = {**candidate, "title": "A different title for the toy colouring"}
+new_version = {**conflict, "listKey": WARM_KEY + "-v2"}
+bad = {**candidate, "task": {"problem": "missing-input", "slug": "missing-input"}, "source": {}}
+saved_fetch = warmup_prep.kit.fetch_source
+warmup_prep.kit.fetch_source = lambda source: WS2
+try:
+    report = warmup_prep.batch([candidate, second, bad, conflict], warm_prep_lists, warm_prep_output)
+    case("WU13 the dry run reports two jobs from the same family, missing input and conflicting pins without writing",
+         [(r.get("problem"), r["state"]) for r in report] == [(WARM_PROBLEM, "eligible"),
+          ("another-problem", "eligible"), ("missing-input", "blocked"), (WARM_PROBLEM, "blocked")]
+         and "source" in report[2]["reason"] and not warm_prep_root.exists(), report)
+    first = warmup_prep.batch([candidate, second], warm_prep_lists, warm_prep_output, write=True)
+    repeat = warmup_prep.batch([candidate, second], warm_prep_lists, warm_prep_output, write=True)
+    changed = warmup_prep.batch([conflict, new_version], warm_prep_lists, warm_prep_output, write=True)
+    generated = kit.load_check(WARM_PROBLEM, WARM_KEY, warm_prep_lists, REAL_FAMILIES)
+    manifest = warm_prep_output / f"{WARM_PROBLEM}.{WARM_KEY}.manifest.ndjson"
+    case("WU14 a second run leaves files unchanged, changed inputs need a new key, and published kit/admin pins match",
+         [r["state"] for r in first + repeat + changed] ==
+         ["prepared", "prepared", "unchanged", "unchanged", "blocked", "prepared"]
+         and generated["manifestSha"] == warm_entry["manifestSha"]
+         and manifest.read_bytes() == generated["manifestText"].encode(), first + repeat + changed)
+    exact, result = warm_cli(["warmup", WARM_KEY], root=warm_prep_lists)
+    ambiguous, _ = warm_cli(["warmup", WARM_SLUG], root=warm_prep_lists)
+    case("WU15 the exact list can still be checked when the underlying task slug names several versions",
+         exact == 0 and f"  List SHA-256: {warm_entry['manifestSha']}" in result
+         and isinstance(ambiguous, str) and "Use its exact list key" in ambiguous, ambiguous)
+finally:
+    warmup_prep.kit.fetch_source = saved_fetch
+
+p = warm_papex()
+mismatch, _ = warm_cli(["warmup", WARM_KEY, "--batch", "b-0c0c10", "--problem", WARM_PROBLEM, "--list", WARM_KEY,
+                        "--list-sha256", "0x" + "0" * 64, "--work", w], p)
+case("WU16 a different list version is refused before downloading or writing the result",
+     isinstance(mismatch, str) and "does not match the list SHA-256" in mismatch and not p.requests
+     and not os.path.exists(os.path.join(w, "batches", "b-0c0c10")), mismatch)
+
+# ---- the runner on warm-up lists
+saved_lists = runner.LISTS
+runner.LISTS = WARM
+
+
+def warm_result(batch="b-0d0d01", run=None, data=None, entry=None, tools=(), change=None):
+    r = kit.check_result_file(entry or warm_entry, run or kit.Run("passed", score="8", seconds=0.01),
+                              data if data is not None else warm_data, batch, "Test app", tools)
+    if change:
+        change(r)
+    return r
+
+
+def warm_view(key, result, text=None, list_key=WARM_KEY, sha=None):
+    return {"batchKey": key, "state": "SUBMITTED",
+            "list": {"id": "00000000-0000-0000-0000-000000000001", "key": list_key, "problemSlug": WARM_PROBLEM,
+                     "sha256": sha or warm_entry["manifestSha"], "mode": "RERUN"},
+            "kind": {"key": "check", "allowedOutcomes": ["PASS"], "expectedSeconds": 60}, "units": [{"key": WARM_SLUG}],
+            "keepCount": 0, "resultText": text if text is not None else json.dumps(result, indent=1)}
+
+
+def unit_of(r):
+    return r["units"][0]
+
+
+other_obj = kit.canonical_bytes({"k": 2, "N": 7, "colours": [0, 0, 1, 0, 1, 1, 1]})
+rerun_tool = {"name": "papex-rerun-kit", "version": "1", "sourceSha256": "0x" + kit.sha256_file(os.path.join(KIT, "rerun.py"))}
+cases_ = [
+    ("RW1 a run of the pinned object (started by rerun.py): ACCEPTED", warm_result("b-0d0d01", tools=[rerun_tool]), None),
+    ("RW1b another run of it (started by task.py): ACCEPTED as well, a list holds many", warm_result("b-0d0d0c"), None),
+    ("RW2 another object (the hash of an object that is not the pinned one)",
+     warm_result("b-0d0d02", data=other_obj, run=kit.Run("passed", score="7")), "INPUT_HASH_MISMATCH"),
+    ("RW3 the pinned object with a changed score", warm_result("b-0d0d03", change=lambda r: unit_of(r)["extra"].update(score="9")),
+     "TASK_RESULT_MISMATCH"),
+    ("RW4 a result written for another list", warm_result("b-0d0d04", change=lambda r: r.update(list="weak-schur-5-colours-check")),
+     "INPUT_HASH_MISMATCH"),
+    ("RW5 a task.py that was never released", warm_result("b-0d0d05", change=lambda r: r["env"]["tools"][1].update(
+        sourceSha256="0x" + "ef" * 32)), "TOOL_NOT_ALLOWED"),
+    ("RW6 another version of the checker", warm_result("b-0d0d06", change=lambda r: unit_of(r)["extra"].update(
+        checkerSha256="0x" + "cd" * 32)), "TASK_CHECKER_CHANGED"),
+    ("RW7 other params", warm_result("b-0d0d07", change=lambda r: unit_of(r)["extra"].update(params={"colours": 3, "weak": True})),
+     "INPUT_HASH_MISMATCH"),
+    ("RW8 a run that does not report the checker as passed", warm_result("b-0d0d08", change=lambda r: unit_of(r).update(
+        checks=[{"tool": "checker.py", "result": "failed"}])), "NOT_VERIFIED"),
+    ("RW9 another unit", warm_result("b-0d0d09", change=lambda r: unit_of(r).update(key="another-unit")), "INPUT_HASH_MISMATCH"),
+    ("RW10 a rerun.py that was never released", warm_result("b-0d0d0a", tools=[dict(rerun_tool, sourceSha256="0x" + "ee" * 32)]),
+     "TOOL_NOT_ALLOWED")]
+p = warm_papex()
+for label, r, _ in cases_:
+    key = r["batch"]
+    p.batches[key] = warm_view(key, r)
+p.batches["b-0d0d0b"] = warm_view("b-0d0d0b", None, text='{"schema": "papex-shared-work-result/v1", "units": [}')
+runner.PINNED.clear()
+got, verdicts = hosted(p)
+by_key = {v["path"].split("/")[-2]: v["body"] for v in verdicts}
+sources = [r for r in p.requests if r["path"] == "/ws2/at-a-commit/ws2.txt"]
+for label, r, code_ in cases_ + [("RW11 a result file that is not JSON", {"batch": "b-0d0d0b"}, "TASK_RESULT_MISMATCH")]:
+    b = by_key.get(r["batch"], {})
+    if code_ is None:
+        ok = b.get("outcome") == "ACCEPTED" and b["units"][0]["verdict"] == "ACCEPTED" \
+            and len(b["units"][0]["checkedWith"]) <= 160 and "passes with 8, as your kit reported (WS(2) >= 8)" \
+            in b["summaryText"] and "adds nothing new about the problem" in b["summaryText"] \
+            and b["expectedState"] == "SUBMITTED" and not b["keepChecks"]
+    else:
+        ok = b.get("outcome") == "REJECTED" and b.get("reasonCode") == code_ and b.get("reasonText") \
+            and b.get("nextStepText") and all(x["verdict"] == "NOT_ACCEPTED" for x in b["units"])
+    case(label + (f": REJECTED {code_}" if code_ else ""), ok, (b.get("outcome"), b.get("reasonCode"), b.get("reasonText")))
+case("RW12 one queue of twelve warm-up runs: each decided once, one bad run never stops the others, and the pinned "
+     "file downloaded once for the two runs that needed it",
+     len(verdicts) == 12 and len(by_key) == 12 and len(sources) == 1 and isinstance(got, dict) and got["accepted"] == 2
+     and got["rejected"] == 10, (len(verdicts), len(sources), got if not isinstance(got, dict) else got["lines"][-3:]))
+
+p = warm_papex(files={WS2_URL: 404})
+p.batches["b-0d0d10"] = warm_view("b-0d0d10", warm_result("b-0d0d10"))
+runner.PINNED.clear()
+got, verdicts = hosted(p)
+case("RW13 the runner cannot download the pinned object: no verdict, the run stays SUBMITTED, an ALERT says why",
+     not verdicts and p.batches["b-0d0d10"]["state"] == "SUBMITTED" and isinstance(got, dict) and got["alert"]
+     and any(l.startswith("ALERT b-0d0d10") and "could not be read here" in l for l in got["lines"]), got)
+
+p = warm_papex(files={WS2_URL: b"00101111\n "})
+p.batches["b-0d0d11"] = warm_view("b-0d0d11", warm_result("b-0d0d11"))
+runner.PINNED.clear()
+got, verdicts = hosted(p)
+case("RW14 the file at the source changed: no verdict, an ALERT (a person looks at the list)",
+     not verdicts and isinstance(got, dict) and any(l.startswith("ALERT b-0d0d11") for l in got["lines"]), got)
+
+runner.LISTS = val_root
+p = StandIn()
+p.files = {WS2_URL: WS2}
+val_entry = kit.load_check(WARM_PROBLEM, k_val, val_root, REAL_FAMILIES)
+p.add_list(WARM_PROBLEM, k_val, None, val_entry["manifestSha"])
+r = warm_result("b-0d0d12", entry=val_entry, run=kit.Run("passed", score="9"))
+p.batches["b-0d0d12"] = warm_view("b-0d0d12", r, list_key=k_val, sha=val_entry["manifestSha"])
+runner.PINNED.clear()
+got, verdicts = hosted(p)
+b = verdicts[0]["body"] if verdicts else {}
+case("RW15 a list whose pinned value is not what the runner's own run of the checker gives: REJECTED TASK_NOT_VALID, "
+     "nothing for the person to do, and an ALERT to close the list",
+     b.get("reasonCode") == "TASK_NOT_VALID" and "Nothing to do on your side" in b.get("nextStepText", "")
+     and isinstance(got, dict) and any("does not hold" in l for l in got["lines"]) and got["alert"],
+     (b.get("reasonCode"), got if not isinstance(got, dict) else got["lines"]))
+runner.LISTS = bad_root
+with contextlib.redirect_stdout(io.StringIO()) as said:
+    known_bad = runner.known_lists()
+case("RW16 the runner skips (with an ALERT) a warm-up whose files do not agree, and reads the others",
+     sorted(runner.warmup_of(u)["list"] for u in known_bad.values()) == [k_val]
+     and said.getvalue().count("ALERT lists/toy-problem/") == 3, said.getvalue().splitlines())
+
+runner.LISTS = WARM
+p = warm_papex()
+p.batches["b-0d0d13"] = warm_view("b-0d0d13", warm_result("b-0d0d13"))
+saved_budget = runner.BUDGET_SECONDS
+runner.BUDGET_SECONDS = -1
+try:
+    got, verdicts = hosted(p)
+finally:
+    runner.BUDGET_SECONDS = saved_budget
+case("RW17 past the time budget a warm-up's run is left SUBMITTED for the next run (it would start a checker)",
+     not verdicts and isinstance(got, dict) and any(l.startswith("TIME 1 runs") for l in got["lines"]), got)
+runner.LISTS = saved_lists
+runner.PINNED.clear()
+case("RW18 the kit's real lists: three Lean lists and three warm-ups, each warm-up keyed by its manifest's SHA-256",
+     len(runner.known_lists()) == 7 and sorted(w["list"] for w in map(runner.warmup_of, runner.known_lists().values()) if w)
+     == ["constant-weight-code-24-10-8-check", "sorting-network-13-size-check", "weak-schur-5-colours-check"],
+     len(runner.known_lists()))
+
 
 # ---------------------------------------------------------------------------- the words
 bad = sorted({line.strip()[:120] for line in SPOKEN if kit.NEVER_WORDS.search(line)})

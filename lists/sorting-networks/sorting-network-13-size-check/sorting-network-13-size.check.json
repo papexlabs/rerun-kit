@@ -1,0 +1,34 @@
+{
+ "schema": "papex-object-check/v1",
+ "title": "The best known 13-input sorting network",
+ "task": {
+  "problem": "sorting-networks",
+  "slug": "sorting-network-13-size"
+ },
+ "family": "comparator-network",
+ "params": {
+  "goal": "sort",
+  "inputs": 13,
+  "measure": "size"
+ },
+ "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
+ "score": "45",
+ "bound": "13 inputs sorted with 45 comparators",
+ "object": {
+  "sha256": "0x9528395d117947a5c046c4b7c5b95f18e4080a8cc46c44ac9cb610b51593ee2a",
+  "bytes": 315
+ },
+ "source": {
+  "url": "https://raw.githubusercontent.com/bertdobbelaere/SorterHunter/133c9298eef96c6e45ced994ab53b059ad0e58dc/Networks/Sorters/Sort_13_45_10.json",
+  "sha256": "0xf8fddc49be349926d009cf8acc97d89d4ebcbfe4105178e38da96c4744bd9642",
+  "bytes": 443,
+  "format": "comparator-pairs"
+ },
+ "credit": {
+  "by": "Bert Dobbelaere's SorterHunter program",
+  "on": "2022-11-27",
+  "in": "published in his SorterHunter repository; his list of sorting networks cites 45 comparators for 13 inputs to Knuth, The Art of Computer Programming, vol. 3",
+  "url": "https://bertdobbelaere.github.io/sorting_networks_extended.html",
+  "file": "SorterHunter, Networks/Sorters/Sort_13_45_10.json at commit 133c9298 (MIT License, Copyright (c) 2017 bertdobbelaere)"
+ }
+}

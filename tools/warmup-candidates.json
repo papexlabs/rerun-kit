@@ -1,0 +1,85 @@
+[
+  {
+    "title": "The best known constant-weight code A(24,10,8)",
+    "task": {
+      "problem": "constant-weight-codes",
+      "slug": "constant-weight-code-24-10-8"
+    },
+    "family": "constant-weight-code",
+    "params": {
+      "d": 10,
+      "n": 24,
+      "w": 8
+    },
+    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+    "score": "39",
+    "bound": "A(24,10,8) >= 39",
+    "source": {
+      "url": "https://aeb.win.tue.nl/codes/cwc/d10/a24.10.8.39",
+      "sha256": "0x6f35c1ae3818f6d6f52e119f339d6a169640c84b96e9dcffb8fbb3edd245143c",
+      "bytes": 975
+    },
+    "credit": {
+      "by": "William Echols",
+      "on": "2026-08",
+      "in": "39 words of length 24 and weight 8, any two at distance at least 10, on A. E. Brouwer's table of constant weight codes, which credits him with arXiv:2608.13906 and an e-mail of 2026-08-08",
+      "url": "https://aeb.win.tue.nl/codes/Andw.html",
+      "file": "A. E. Brouwer's site, codes/cwc/d10/a24.10.8.39, dated 2026-08-02 (the table states no licence: the kit downloads the file and never copies it)"
+    }
+  },
+  {
+    "title": "The best known 13-input sorting network",
+    "task": {
+      "problem": "sorting-networks",
+      "slug": "sorting-network-13-size"
+    },
+    "family": "comparator-network",
+    "params": {
+      "goal": "sort",
+      "inputs": 13,
+      "measure": "size"
+    },
+    "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
+    "score": "45",
+    "bound": "13 inputs sorted with 45 comparators",
+    "source": {
+      "url": "https://raw.githubusercontent.com/bertdobbelaere/SorterHunter/133c9298eef96c6e45ced994ab53b059ad0e58dc/Networks/Sorters/Sort_13_45_10.json",
+      "sha256": "0xf8fddc49be349926d009cf8acc97d89d4ebcbfe4105178e38da96c4744bd9642",
+      "bytes": 443
+    },
+    "credit": {
+      "by": "Bert Dobbelaere's SorterHunter program",
+      "on": "2022-11-27",
+      "in": "published in his SorterHunter repository; his list of sorting networks cites 45 comparators for 13 inputs to Knuth, The Art of Computer Programming, vol. 3",
+      "url": "https://bertdobbelaere.github.io/sorting_networks_extended.html",
+      "file": "SorterHunter, Networks/Sorters/Sort_13_45_10.json at commit 133c9298 (MIT License, Copyright (c) 2017 bertdobbelaere)"
+    }
+  },
+  {
+    "title": "The best known 5-colour weak Schur colouring",
+    "task": {
+      "problem": "weak-schur-numbers",
+      "slug": "weak-schur-5-colours"
+    },
+    "family": "sum-free-colouring",
+    "params": {
+      "colours": 5,
+      "weak": true
+    },
+    "checkerSha256": "0x0142755348a81d7cb99520d967a9b935ddbebdb005d1970ff5d7b666fb580806",
+    "score": "207",
+    "bound": "WS(5) >= 207",
+    "source": {
+      "url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/aa448a3749962cc4052ce579683e9d4f7542d89d/certificates/weak-schur/weak-schur-5-lower-207.txt",
+      "sha256": "0xe35bcbb75659616a3be80e6d572b1e3ec010cecdc8a7d8f3043226417b47f463",
+      "bytes": 210
+    },
+    "credit": {
+      "by": "F. Rowley",
+      "on": "2025-08-29",
+      "in": "a colouring of 1 to 207 in 5 colours, posted as a comment on OEIS A072842",
+      "url": "https://oeis.org/A072842",
+      "file": "Leaps in Bounds, certificates/weak-schur/weak-schur-5-lower-207.txt at commit aa448a37 (MIT License, Copyright (c) 2025 Daniel Munro)"
+    }
+  }
+]

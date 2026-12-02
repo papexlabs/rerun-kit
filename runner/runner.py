@@ -42,6 +42,18 @@ round (best known: the run's score, Papex as the source) or, for a counterexampl
 that step fails the verdict stands; every run of this program first retries what is left undone.
 After 400 seconds it starts no more checkers: the task runs left stay SUBMITTED for the next run.
 
+A warm-up list (lists/<problem>/<list>/<unit>.check.json, task.py's papex-object-check/v1) re-checks one published
+best known object; many people can each have one accepted run. A sent run is accepted only when the result:
+1. comes from a released task.py (and, when it names one, a released rerun.py);
+2. names this list (problem, key, sha256) and its one unit, outcome PASS, the checker reported as passed;
+3. names exactly the pinned family, params and checker, the pinned object (its SHA-256 and size, and the SHA-256 of
+   the file it was read from) and the pinned value;
+4. and this runner's own run of the family checker, on the object downloaded from its pinned address and matched
+   with both SHA-256, passes with the pinned value.
+Anything else is REJECTED (TOOL_NOT_ALLOWED, INPUT_HASH_MISMATCH, NOT_VERIFIED, TASK_CHECKER_CHANGED,
+TASK_RESULT_MISMATCH; TASK_NOT_VALID with an ALERT when the list itself does not hold). When the object cannot be
+downloaded here, or the checker gives no answer, the run waits for the next run and an ALERT says so.
+
 The tokens are read from the environment, sent as X-Papex-Runner-Token and as the publisher's bearer
 token (headers that are never passed on: no redirect is followed at all), and never printed. --api must be an
 https address (http only on this computer).
@@ -196,7 +208,8 @@ def known_kits(name="rerun.py"):
 
 
 def known_lists():
-    """Every list of this repository: list sha256 -> unit key -> {line, spec, reference}."""
+    """Every list of this repository: list sha256 -> unit key -> {line, spec, reference} for a Lean list, or
+    {line, warmup} for a warm-up (task.py's load_check())."""
     found = {}
     for problem in sorted(os.listdir(LISTS)):
         folder = os.path.join(LISTS, problem)
@@ -204,6 +217,14 @@ def known_lists():
             if not name.endswith(".manifest.ndjson"):
                 continue
             list_key = name[:-len(".manifest.ndjson")]
+            if taskkit.is_check_list(problem, list_key, LISTS):
+                try:
+                    entry = taskkit.load_check(problem, list_key, LISTS, os.path.join(KIT, "families"))
+                except taskkit.CheckError as e:
+                    say(f"ALERT lists/{problem}/{list_key}: this runner cannot use it ({e})")
+                    continue
+                found[entry["manifestSha"]] = {entry["unit"]: {"line": entry["line"], "warmup": entry}}
+                continue
             units = {}
             with open(os.path.join(folder, name)) as fh:
                 for line in fh:
@@ -276,6 +297,9 @@ def decide(batch, lists, kits, tasks=None, read_page=None, accepted_now=None):
         return decide_task(batch, spec[1], tasks, read_page, accepted_now if accepted_now is not None else set())
     if batch["state"] != "SUBMITTED":
         return None
+    warm = warmup_of(units)
+    if warm is not None:
+        return decide_warmup(batch, warm, kits, tasks["kits"] if tasks else known_kits("task.py"))
     result = json.loads(batch["resultText"])
     failure = check(result, units, kits)
     keys = [u["key"] for u in batch["units"]]
@@ -553,6 +577,123 @@ def decide_task(batch, spec, tasks, read_page, accepted_now):
     return "verdict", body, follow
 
 
+# ---------------------------------------------------------------------------- warm-ups
+
+# The sentence each refusal of a warm-up run starts with; then what exactly was found.
+WARMUP_SENTENCE = {
+    "TOOL_NOT_ALLOWED": "The result was not written by a released version of the kit.",
+    "INPUT_HASH_MISMATCH": "The result does not name the object, list or unit this warm-up pins.",
+    "TASK_CHECKER_CHANGED": "The result was made with another version of the checker. Update the kit and run it again.",
+    "TASK_RESULT_MISMATCH": "The result file does not match the list's object (score or hash).",
+    "NOT_VERIFIED": "The result does not say that the checker passed.",
+    "TASK_NOT_VALID": "Papex Labs ran the checker on the list's object and did not get the list's value.",
+}
+WARMUP_NEXT = {
+    "TOOL_NOT_ALLOWED": "Get the newest kit (git pull) and run the same command again.",
+    "INPUT_HASH_MISMATCH": "Get the newest kit (git pull), run the same command again, and send the result file "
+                           "unchanged.",
+    "TASK_CHECKER_CHANGED": "Get the newest kit (git pull) and run the same command again.",
+    "TASK_RESULT_MISMATCH": "Run the same command again, and send the result file unchanged.",
+    "NOT_VERIFIED": "Run the same command again, and send the result file unchanged.",
+    "TASK_NOT_VALID": "Nothing to do on your side: a person at Papex Labs looks at this list.",
+}
+PINNED = {}  # source and decoding pins -> (object, canonical bytes) within the current runner process
+
+
+def warmup_of(units):
+    """The warm-up (task.py's load_check()) a list's units stand for, or None for a Lean list."""
+    found = [u["warmup"] for u in (units or {}).values() if isinstance(u, dict) and u.get("warmup")]
+    return found[0] if found else None
+
+
+def warmup_rejection(keys, code, detail):
+    text = clean(WARMUP_SENTENCE[code] + " " + clean(detail), REASON_LIMIT)
+    return "verdict", {
+        "verdictId": str(uuid.uuid4()), "expectedState": "SUBMITTED", "outcome": "REJECTED", "reasonCode": code,
+        "reasonText": text, "nextStepText": clean(WARMUP_NEXT[code], NEXT_STEP_LIMIT), "summaryText": None,
+        "units": [{"key": k, "verdict": "NOT_ACCEPTED", "reason": "BATCH_REJECTED", "checkedWith": None} for k in keys],
+        "keepChecks": []}
+
+
+def pinned(check):
+    """The warm-up's object, downloaded from its pinned address and matched with both SHA-256 (task.py)."""
+    key = json.dumps([check["source"], check["params"], check["object"]], sort_keys=True)
+    if key not in PINNED:
+        PINNED[key] = taskkit.pinned_object(check)
+    return PINNED[key]
+
+
+def decide_warmup(batch, entry, rerun_kits, task_kits):
+    """The decision for a sent run of a warm-up list: ("verdict", body) or ("wait", why). Accepted only when the
+    result names exactly the list's object (its SHA-256 and size), family, params, checker and value, was written by
+    a released kit, and this runner's own run of the family checker on that object, downloaded from its pinned
+    address, passes with the list's value. Never raises for anything in the result file."""
+    check, unit_key = entry["check"], entry["unit"]
+    lst = _dict(batch.get("list"))
+    keys = [u.get("key") for u in _list(batch.get("units")) if isinstance(u, dict)] or [unit_key]
+    try:
+        result = _dict(read_result(batch.get("resultText")))
+    except taskkit.ObjectError as e:
+        return warmup_rejection(keys, "TASK_RESULT_MISMATCH", f"It could not be read: {e}.")
+    tools = {t.get("name"): t for t in _list(_dict(result.get("env")).get("tools")) if isinstance(t, dict)}
+    if _dict(tools.get(TASK_KIT_NAME)).get("sourceSha256") not in task_kits or (
+            KIT_NAME in tools and _dict(tools[KIT_NAME]).get("sourceSha256") not in rerun_kits):
+        return warmup_rejection(keys, "TOOL_NOT_ALLOWED", "Its task.py (or rerun.py) is not one this runner knows.")
+    if (result.get("problem"), result.get("list"), result.get("listSha256")) != \
+            (lst.get("problemSlug"), lst.get("key"), lst.get("sha256")):
+        return warmup_rejection(keys, "INPUT_HASH_MISMATCH",
+                                f"It was written for {clean(result.get('problem'), 60)}/{clean(result.get('list'), 60)}, "
+                                f"not for this list, {lst.get('problemSlug')}/{lst.get('key')}.")
+    units = [u for u in _list(result.get("units")) if isinstance(u, dict)]
+    if len(units) != 1 or units[0].get("key") != unit_key:
+        return warmup_rejection(keys, "INPUT_HASH_MISMATCH", f"It must name the list's one unit, {unit_key}, and "
+                                                             "nothing else.")
+    unit, extra = units[0], _dict(units[0].get("extra"))
+    said = [c for c in _list(unit.get("checks")) if isinstance(c, dict)]
+    if unit.get("outcome") != "PASS" or said != [{"tool": "checker.py", "result": "passed"}]:
+        return warmup_rejection(keys, "NOT_VERIFIED", "It does not report the checker as passed (outcome PASS).")
+    if extra.get("check") != "object" or extra.get("family") != check["family"] or extra.get("params") != check["params"]:
+        return warmup_rejection(keys, "INPUT_HASH_MISMATCH", f"It names another family or other params than the "
+                                                             f"list's ({check['family']}).")
+    if extra.get("checkerSha256") != check["checkerSha256"]:
+        return warmup_rejection(keys, "TASK_CHECKER_CHANGED", f"It was made with {str(extra.get('checkerSha256'))[:18]}…; "
+                                                              f"the list names {check['checkerSha256'][:18]}….")
+    proof = _dict(unit.get("proof"))
+    if proof.get("sha256") != check["object"]["sha256"] or proof.get("bytes") != check["object"]["bytes"] \
+            or extra.get("sourceSha256") != check["source"]["sha256"]:
+        return warmup_rejection(keys, "INPUT_HASH_MISMATCH",
+                                f"It names the object {str(proof.get('sha256'))[:18]}…; the list pins "
+                                f"{check['object']['sha256'][:18]}… ({check['object']['bytes']} bytes).")
+    if extra.get("score") != check["score"]:
+        return warmup_rejection(keys, "TASK_RESULT_MISMATCH", f"It says the checker gave {clean(extra.get('score'), 40)}; "
+                                                              f"the list's object gives {check['score']}.")
+    try:
+        _, data = pinned(check)
+    except taskkit.CheckError as e:
+        say(f"ALERT {clean(batch.get('batchKey'), 40)}: the object of {entry['problem']}/{entry['list']} could not be "
+            f"read here ({clean(e, 300)})")
+        return "wait", f"the list's object could not be read here ({clean(e, 200)})"
+    run = taskkit.run_check(entry, data)
+    if run.status == "fault":
+        say(f"ALERT {clean(batch.get('batchKey'), 40)}: the checker of {entry['problem']}/{entry['list']} gave no "
+            f"answer here ({run.reason[:200]})")
+        return "wait", f"the checker gave no answer here ({run.reason[:200]})"
+    if not run.passed or run.score != check["score"]:
+        say(f"ALERT {clean(batch.get('batchKey'), 40)}: the list {entry['problem']}/{entry['list']} does not hold: its "
+            f"object gave {run.status} {run.score} here, not {check['score']}. Close the list and look at it.")
+        return warmup_rejection(keys, "TASK_NOT_VALID", f"It gave {run.status} {run.score}, not {check['score']}.")
+    checked = clean(f"families/{check['family']}/checker.py ({check['checkerSha256'][:14]}…) run again by Papex Labs on "
+                    f"the list's object: passes, {run.score}", CHECKED_LIMIT)
+    summary = (f"Papex Labs ran the same checker on the same object, downloaded from its source: it passes with "
+               f"{run.score}, as your kit reported ({check['bound']}). Your run counts on this list. It checks a "
+               "published object again and adds nothing new about the problem; it is not peer review.")
+    return "verdict", {"verdictId": str(uuid.uuid4()), "expectedState": "SUBMITTED", "outcome": "ACCEPTED",
+                       "reasonCode": None, "reasonText": None, "nextStepText": None,
+                       "summaryText": clean(summary, SUMMARY_LIMIT),
+                       "units": [{"key": unit_key, "verdict": "ACCEPTED", "reason": None, "checkedWith": checked}],
+                       "keepChecks": []}
+
+
 def page_reader(api):
     """read_page for decide(): the list's public page, (page, None) or (None, why). Never raises."""
     def read(problem, key):
@@ -641,9 +782,10 @@ def handle(api, pub, args, key, lists, kits, tasks, read_page, accepted_now):
     prints an ALERT and goes on with the next sent run)."""
     batch = api.call("GET", f"/api/admin/shared-work/batches/{key}")
     shown = clean(key, 40)
-    if time.monotonic() - STARTED > BUDGET_SECONDS and batch.get("state") == "SUBMITTED" and \
-            taskkit.LIST_KEY_RE.match(str(_dict(batch.get("list")).get("key"))):
-        return "left"  # a task list's run would start a checker: it waits for the next run
+    lst = _dict(batch.get("list"))
+    if time.monotonic() - STARTED > BUDGET_SECONDS and batch.get("state") == "SUBMITTED" and (
+            taskkit.LIST_KEY_RE.match(str(lst.get("key"))) or warmup_of(lists.get(str(lst.get("sha256"))))):
+        return "left"  # a task list's or a warm-up's run would start a checker: it waits for the next run
     decision = decide(batch, lists, kits, tasks, read_page, accepted_now)
     if decision is None:
         say(f"{shown} {clean(batch.get('state'), 20)}: not a list of this kit")

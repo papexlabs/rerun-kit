@@ -512,7 +512,8 @@ for problem in sorted(os.listdir(rerun.LISTS)):
         w = os.path.join(RUN, f"batch-{problem}-{list_key}")
         why = stops(rerun.write_batch, w, BATCH_KEY, problem, list_key)
         got = json.load(open(batch_files(w)[0])) if not why and batch_files(w) else {}
-        why = why or stops(rerun.find_spec, got, lines[0]["key"])  # the kit's own reading of a batch file
+        why = why or (stops(rerun.warmup_of, got) if rerun.task_kit().is_check_list(problem, list_key, rerun.LISTS)
+                      else stops(rerun.find_spec, got, lines[0]["key"]))  # the kit's own reading of a batch file
         case(f"B2 {problem}/{list_key}: written from the list's file, and the kit's reading of a batch file takes it",
              not why and len(lines) == 1 and got.get("listSha256") == "0x" + hashlib.sha256(open(mpath, "rb").read()).hexdigest()
              and got.get("kind") == lines[0]["kind"] and got.get("units") == [{"key": lines[0]["key"], "keepProof": False}],
@@ -668,6 +669,153 @@ finally:
     else:
         os.environ["PAPEX_KIT_BACKGROUND"] = background
 case("S1 the show's Next box: one advice line as before, the three of --batch as one text", one and three, stage.after)
+
+# ---------------------------------------------------------------------------- warm-ups through rerun.py
+# A toy warm-up (WS(2) >= 8 with {1, 2, 4, 8} and {3, 5, 6, 7}) whose "source" a stand-in serves. task.py is loaded
+# once by rerun.py; it is loaded here first, before urlopen is replaced, as in a real run.
+tk = rerun.task_kit()
+WARM_LISTS = os.path.join(RUN, "warm-lists")
+WS2, WS2_URL = b"00101110\n", "https://source.invalid/ws2.txt"
+WARM_PROBLEM, WARM_SLUG = "demo-problem", "weak-schur-2-colours"
+WARM_KEY = WARM_SLUG + "-check"
+
+
+def make_warm():
+    obj = tk.read_source("colour-digits", WS2, {"colours": 2})
+    data = tk.canonical_bytes(obj)
+    check = {"schema": tk.CHECK_SCHEMA, "title": "The toy 2-colour weak Schur colouring",
+             "task": {"problem": WARM_PROBLEM, "slug": WARM_SLUG}, "family": "sum-free-colouring",
+             "params": {"colours": 2, "weak": True},
+             "checkerSha256": "0x" + tk.sha256_file(tk.family_checker("sum-free-colouring")), "score": "8",
+             "bound": "WS(2) >= 8", "object": {"sha256": "0x" + tk.sha256_bytes(data), "bytes": len(data)},
+             "source": {"url": WS2_URL, "sha256": "0x" + tk.sha256_bytes(WS2), "bytes": len(WS2),
+                        "format": "colour-digits"},
+             "credit": {"by": "a toy of the kit's tests", "on": "2026-11-27", "in": "made for these cases",
+                        "url": "https://source.invalid/", "file": "served by a stand-in"}}
+    text = (json.dumps(check, indent=1) + "\n").encode()
+    os.makedirs(os.path.join(WARM_LISTS, WARM_PROBLEM, WARM_KEY), exist_ok=True)
+    with open(os.path.join(WARM_LISTS, WARM_PROBLEM, WARM_KEY, WARM_SLUG + ".check.json"), "wb") as fh:
+        fh.write(text)
+    line = json.dumps({"key": WARM_SLUG, "kind": "check", "expectedSeconds": 60,
+                       "inputSha256": "0x" + hashlib.sha256(text).hexdigest()}, separators=(",", ":")) + "\n"
+    with open(os.path.join(WARM_LISTS, WARM_PROBLEM, WARM_KEY + ".manifest.ndjson"), "w") as fh:
+        fh.write(line)
+    return "0x" + hashlib.sha256(line.encode()).hexdigest(), "0x" + tk.sha256_bytes(data)
+
+
+WARM_SHA, WARM_OBJECT = make_warm()
+WARM_BATCH = json.dumps({"schema": "papex-shared-work-batch/v1", "problem": WARM_PROBLEM, "list": WARM_KEY,
+                         "listSha256": WARM_SHA, "batch": BATCH_KEY, "kind": "check",
+                         "resultSchema": "papex-shared-work-result/v1",
+                         "units": [{"key": WARM_SLUG, "keepProof": False}]}, separators=(",", ":"))
+
+
+class WarmPapex(rerun.Kit):
+    """Papex's kit routes for a run of the toy warm-up."""
+    said = []
+
+    def request(self, method, route, body=None, timeout=30.0):
+        WarmPapex.said.append((method, route, body))
+        if route == "/batch":
+            return WARM_BATCH.encode()
+        if route == "/result":
+            return b'{"pagePath":"/runs/b-0a1b2c"}'
+        return b"{}"
+
+
+def run_warm(argv, files=None, kit_class=None):
+    """rerun.main on the toy warm-up list: the source a stand-in, no Docker, no build, no Kit unless given."""
+    calls, files = [], ({WS2_URL: WS2} if files is None else files)
+    saved = {name: getattr(rerun, name) for name in ("LISTS", "Kit", "docker_run", "fetch", "build")}
+    saved_open = rerun.urllib.request.urlopen
+
+    def serve(request, timeout=None):
+        url = getattr(request, "full_url", request)
+        calls.append(url)
+        if url in files:
+            return io.BytesIO(files[url])
+        raise OSError("no network in the tests")
+
+    def never(*a, **k):
+        calls.append("docker, fetch or build")
+        raise SystemExit("a warm-up must not build")
+
+    class NoKit:
+        def __init__(self, *a):
+            calls.append("Kit")
+            raise SystemExit("the kit tried to reach Papex")
+
+    rerun.LISTS, rerun.Kit = WARM_LISTS, kit_class or NoKit
+    rerun.docker_run = rerun.fetch = rerun.build = never
+    rerun.urllib.request.urlopen = serve
+    WarmPapex.said = []
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            code = rerun.main(argv)
+    except SystemExit as e:
+        code = e.code
+    finally:
+        for name, value in saved.items():
+            setattr(rerun, name, value)
+        rerun.urllib.request.urlopen = saved_open
+    return code, out.getvalue().split("\n"), calls
+
+
+def warm_result(work_root):
+    try:
+        return json.load(open(os.path.join(work_root, "batches", BATCH_KEY, BATCH_KEY + ".result.json")))
+    except (OSError, ValueError):
+        return {}
+
+
+RERUN_SHA = "0x" + hashlib.sha256(open(os.path.join(KIT, "rerun.py"), "rb").read()).hexdigest()
+TASK_SHA = "0x" + hashlib.sha256(open(os.path.join(KIT, "task.py"), "rb").read()).hexdigest()
+ww1 = os.path.join(RUN, "warm-batch")
+code, lines, calls = run_warm(["--batch", BATCH_KEY, "--problem", WARM_PROBLEM, "--list", WARM_KEY, "--plain", "--work",
+                               ww1, "--agent-host", "Test app"])
+r1 = warm_result(ww1)
+tools = [(t.get("name"), t.get("sourceSha256")) for t in r1.get("env", {}).get("tools", [])]
+u1 = (r1.get("units") or [{}])[0]
+case("WR1 rerun.py --batch on a warm-up list: task.py checks the pinned object (one download, no build, no Docker, "
+     "nothing sent) and writes the result file, naming both kits",
+     code == 0 and calls == [WS2_URL] and r1.get("listSha256") == WARM_SHA and u1.get("key") == WARM_SLUG
+     and u1.get("proof", {}).get("sha256") == WARM_OBJECT and u1.get("extra", {}).get("score") == "8"
+     and tools[1:] == [("papex-task-kit", TASK_SHA), ("papex-rerun-kit", RERUN_SHA)]
+     and "Passes the checker with 8, as the list says: WS(2) >= 8." in lines
+     and "  (papex_prepare_shared_work_batch, batch b-0a1b2c), or you upload it on your run's page." in lines
+     and lines[-2] == "Next, the open task itself (new work): python3 task.py show weak-schur-2-colours",
+     f"exit {code}; calls {calls}; tools {tools}; last {lines[-3:-1]}")
+ww2 = os.path.join(RUN, "warm-file")
+code, lines, calls = run_warm([os.path.join(ww1, "batches", BATCH_KEY, BATCH_KEY + ".json"), "--plain", "--work", ww2])
+case("WR2 BATCH_FILE of a warm-up list: the same check, the advice to upload the result file",
+     code == 0 and calls == [WS2_URL] and warm_result(ww2).get("units", [{}])[0].get("proof") == u1.get("proof")
+     and "  Upload it on your run's page on papex.org, choose how you are shown, and send it." in lines,
+     f"exit {code}; calls {calls}")
+ww3 = os.path.join(RUN, "warm-key")
+code, lines, calls = run_warm(["--key", "swk_" + "A" * 43, "--plain", "--work", ww3, "--docker"], kit_class=WarmPapex)
+put = [s for s in WarmPapex.said if s[1] == "/result"]
+progress = [json.loads(s[2]) for s in WarmPapex.said if s[1] == "/progress"]
+case("WR3 --key on a warm-up list (and --docker, which it says it does not need): the result file is sent to the run's "
+     "page exactly as written, with progress 0 then 1; no Docker, no build",
+     code == 0 and calls == [WS2_URL] and len(put) == 1
+     and put[0][2] == open(os.path.join(ww3, "batches", BATCH_KEY, BATCH_KEY + ".result.json"), "rb").read()
+     and progress == [{"done": 0}, {"done": 1}] and any(l.startswith("--docker is not needed here") for l in lines)
+     and "  Sent to Papex. Go back to your run's page, choose how you are shown, and press Send." in lines,
+     f"exit {code}; calls {calls}; progress {progress}; sent {len(put)}")
+stale = os.path.join(RUN, "warm-stale.json")
+with open(stale, "w") as fh:
+    fh.write(WARM_BATCH.replace(WARM_SHA, "0x" + "0" * 64))
+ww4 = os.path.join(RUN, "warm-stale")
+code, lines, calls = run_warm([stale, "--plain", "--work", ww4])
+case("WR4 a batch file of a warm-up list that Papex froze with another manifest: stops before anything is downloaded",
+     isinstance(code, str) and "is not the one Papex froze" in code and not calls and not warm_result(ww4), code)
+ww5 = os.path.join(RUN, "warm-changed")
+code, lines, calls = run_warm(["--key", "swk_" + "A" * 43, "--plain", "--work", ww5], files={WS2_URL: b"00101111\n"},
+                              kit_class=WarmPapex)
+case("WR5 the file at the source changed: nothing is checked, no result file is written or sent",
+     isinstance(code, str) and code.startswith("Nothing was checked") and not warm_result(ww5)
+     and not [s for s in WarmPapex.said if s[1] == "/result"], code)
 
 # ---------------------------------------------------------------------------- buildTargets: what `lake build` builds
 # Lake builds nothing on a bare `lake build` when lakefile.toml names no defaultTargets; a list's file can then name
@@ -936,6 +1084,8 @@ if REAL:
                     continue
                 entry = json.loads(line)
                 spec_path = os.path.join(folder, list_key, entry["key"] + ".spec.json")
+                if not os.path.isfile(spec_path):  # a warm-up's: below
+                    continue
                 raw = open(spec_path, "rb").read()
                 spec = json.loads(raw)
                 same_line = "0x" + hashlib.sha256(raw).hexdigest() == entry["inputSha256"]
@@ -964,6 +1114,21 @@ if REAL:
                      f"list file matches its manifest line: {same_line}; the commit's files are the list's files: "
                      f"{same_files} ({len(spec['files'])}); SHA-256 mismatches: {mismatched}; kit's search: "
                      f"{found if found else 'nothing found'}")
+
+    tk_real = rerun.task_kit()
+    warmups, broken = tk_real.check_lists()
+    for e in warmups:  # each downloaded from its source, 3 s apart, and checked as a person's kit checks it
+        time.sleep(3)
+        try:
+            _, data = tk_real.pinned_object(e["check"])
+            run = tk_real.run_check(e, data)
+            got = (run.status, run.score, round(run.seconds, 2))
+        except tk_real.CheckError as err:
+            got = ("not downloaded", str(err), 0)
+        case(f"L {e['problem']}/{e['list']}: {e['check']['source']['url'][:90]}",
+             got[0] == "passed" and got[1] == e["check"]["score"],
+             f"downloaded and matched (SHA-256 of the file and of the object); the checker: {got}")
+    case("L the warm-ups of lists/ all load", len(warmups) == 3 and not broken, broken or len(warmups))
 
 passed = sum(r["ok"] for r in results)
 print(f"\n{passed} of {len(results)} cases as expected (Python {sys.version.split()[0]}). Projects in {RUN}")
