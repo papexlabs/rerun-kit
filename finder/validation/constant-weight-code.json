@@ -377,6 +377,21 @@
    "tableValue": "1923"
   },
   {
+   "checkedOn": "2026-12-03",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d4/a26.4.5.2822H",
+   "params": {
+    "d": 4,
+    "n": 26,
+    "w": 5
+   },
+   "result": "reproduced",
+   "score": "2822",
+   "sha256": "0x572eecf4173895245bb73c68f479803e4f84b2df544364cbef20ae257623689f",
+   "source": "brouwer",
+   "tableValue": "2822"
+  },
+  {
    "checkedOn": "2026-11-19",
    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
    "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d4/h8",
