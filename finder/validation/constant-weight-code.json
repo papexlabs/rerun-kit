@@ -182,6 +182,21 @@
    "tableValue": "120"
   },
   {
+   "checkedOn": "2026-12-05",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d12/a29.12.14.174",
+   "params": {
+    "d": 12,
+    "n": 29,
+    "w": 14
+   },
+   "result": "reproduced",
+   "score": "174",
+   "sha256": "0x58638b6948b02f6afd8235f3bee63ea33888a301fceafe84db9c38bd2eb841cd",
+   "source": "brouwer",
+   "tableValue": "174"
+  },
+  {
    "checkedOn": "2026-11-19",
    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
    "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d12/a30.12.10.101",
@@ -390,6 +405,21 @@
    "sha256": "0x572eecf4173895245bb73c68f479803e4f84b2df544364cbef20ae257623689f",
    "source": "brouwer",
    "tableValue": "2822"
+  },
+  {
+   "checkedOn": "2026-12-05",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d4/a28.4.5.3822H",
+   "params": {
+    "d": 4,
+    "n": 28,
+    "w": 5
+   },
+   "result": "reproduced",
+   "score": "3822",
+   "sha256": "0x655f1e4430ee62ebf8a6757f1b084178247f7d683571decf813da34457dca5d5",
+   "source": "brouwer",
+   "tableValue": "3822"
   },
   {
    "checkedOn": "2026-11-19",
