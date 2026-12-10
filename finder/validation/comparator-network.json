@@ -587,6 +587,21 @@
    "tableValue": "97"
   },
   {
+   "checkedOn": "2026-12-10",
+   "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
+   "objectUrl": "https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_109_12.json",
+   "params": {
+    "goal": "median",
+    "inputs": 28,
+    "measure": "depth"
+   },
+   "result": "reproduced",
+   "score": "12",
+   "sha256": "0x38958bac30f36cdebb1b1b68be0d767c9416ec331ad6993fcf5d06701ef8b7c2",
+   "source": "dobbelaere",
+   "tableValue": "12"
+  },
+  {
    "checkedOn": "2026-11-19",
    "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
    "objectUrl": "https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_111_12.json",
@@ -600,6 +615,21 @@
    "sha256": "0xd200741f796a3f66e95d139af5f42cc43021725296b86c255bfea0ab452751bf",
    "source": "dobbelaere",
    "tableValue": "12"
+  },
+  {
+   "checkedOn": "2026-12-10",
+   "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
+   "objectUrl": "https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_103_17.json",
+   "params": {
+    "goal": "median",
+    "inputs": 28,
+    "measure": "size"
+   },
+   "result": "reproduced",
+   "score": "103",
+   "sha256": "0x34d1ccea55630c6555c8c0d9e3dbdfbabf8d2fa189759edc2a32b751b4d80ab0",
+   "source": "dobbelaere",
+   "tableValue": "103"
   },
   {
    "checkedOn": "2026-11-19",
