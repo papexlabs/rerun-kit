@@ -227,6 +227,21 @@
    "tableValue": "71"
   },
   {
+   "checkedOn": "2026-12-16",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d12/a28.12.13.113H",
+   "params": {
+    "d": 12,
+    "n": 28,
+    "w": 13
+   },
+   "result": "reproduced",
+   "score": "113",
+   "sha256": "0xf54f286b18fd4e42475c1ece70e77d1a17e13f5df59d5f784a1eb8e623b972ab",
+   "source": "brouwer",
+   "tableValue": "113"
+  },
+  {
    "checkedOn": "2026-11-19",
    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
    "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d12/a29.12.10.70",

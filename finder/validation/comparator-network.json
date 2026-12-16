@@ -782,6 +782,21 @@
    "tableValue": "117"
   },
   {
+   "checkedOn": "2026-12-16",
+   "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
+   "objectUrl": "https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_31_127_14.json",
+   "params": {
+    "goal": "median",
+    "inputs": 31,
+    "measure": "depth"
+   },
+   "result": "reproduced",
+   "score": "14",
+   "sha256": "0x12bda9cb4fb72b3d24560f5f3802f4217180e7415bd330b11e23984eb99ef54a",
+   "source": "dobbelaere",
+   "tableValue": "14"
+  },
+  {
    "checkedOn": "2026-11-19",
    "checkerSha256": "0x77ddbd6459e979208454d889c8a2d7a94fe0f81ddef9e6af5c8837a803fbfbd7",
    "objectUrl": "https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_31_128_14.json",
