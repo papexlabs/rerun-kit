@@ -32,6 +32,21 @@
    "tableValue": "66"
   },
   {
+   "checkedOn": "2026-12-20",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d10/a24.10.10.78H",
+   "params": {
+    "d": 10,
+    "n": 24,
+    "w": 10
+   },
+   "result": "reproduced",
+   "score": "78",
+   "sha256": "0x2d6845e75ff2b30ff8c41e811b4aaa9b3b63bb44d0634899aad8d620f99950d0",
+   "source": "brouwer",
+   "tableValue": "78"
+  },
+  {
    "checkedOn": "2026-12-16",
    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
    "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d10/a24.10.10.77H",
@@ -210,6 +225,21 @@
    "sha256": "0x85bf1529eb9ccc3332003b842eed9138e3c35a42a0be6b6bd85100189df017c5",
    "source": "brouwer",
    "tableValue": "96"
+  },
+  {
+   "checkedOn": "2026-12-20",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.7.52H",
+   "params": {
+    "d": 10,
+    "n": 30,
+    "w": 7
+   },
+   "result": "reproduced",
+   "score": "52",
+   "sha256": "0xbef61bf0afd2f58809e6d3b56fe244b90d25d5dbcd54a40ad080fe89a95a8b16",
+   "source": "brouwer",
+   "tableValue": "52"
   },
   {
    "checkedOn": "2026-12-10",
@@ -407,6 +437,21 @@
    "tableValue": "101"
   },
   {
+   "checkedOn": "2026-12-20",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d12/a30.12.13.240H",
+   "params": {
+    "d": 12,
+    "n": 30,
+    "w": 13
+   },
+   "result": "reproduced",
+   "score": "240",
+   "sha256": "0x6495a6cff9615092f178a41cf3bbc248ca5285eab53b1dcaea6a4123dfe38651",
+   "source": "brouwer",
+   "tableValue": "240"
+  },
+  {
    "checkedOn": "2026-11-27",
    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
    "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d12/a31.12.10.109H",
@@ -540,6 +585,21 @@
    "sha256": "0x04877d2a9dd2a53c2ff4e3a68867ef468432c00cc4faac39132965a8e445ae50",
    "source": "brouwer",
    "tableValue": "46"
+  },
+  {
+   "checkedOn": "2026-12-20",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d14/a31.14.14.75H",
+   "params": {
+    "d": 14,
+    "n": 31,
+    "w": 14
+   },
+   "result": "reproduced",
+   "score": "75",
+   "sha256": "0x305f670d4c27f42aa10476d2a35e75871a67039d9f83e478efd162dd293eb72c",
+   "source": "brouwer",
+   "tableValue": "75"
   },
   {
    "checkedOn": "2026-12-09",
@@ -962,6 +1022,21 @@
    "tableValue": "1925"
   },
   {
+   "checkedOn": "2026-12-20",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.8.2649H",
+   "params": {
+    "d": 6,
+    "n": 25,
+    "w": 8
+   },
+   "result": "reproduced",
+   "score": "2649",
+   "sha256": "0xe97e47f178e4f70ad723283571943bd5b789f842f411612bbcfc7313821fa0eb",
+   "source": "brouwer",
+   "tableValue": "2649"
+  },
+  {
    "checkedOn": "2026-11-21",
    "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
    "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d6/a27.6.5.262H",
@@ -1125,6 +1200,21 @@
    "sha256": "0x6df24491d838510d7b4a8a597d403e9c9302e480508e3b7a59d037195f983440",
    "source": "brouwer",
    "tableValue": "2515"
+  },
+  {
+   "checkedOn": "2026-12-20",
+   "checkerSha256": "0x48da39323c98a94e9c2f1589d9cea7499e102de1f9871070aec3b248f45bbd4c",
+   "objectUrl": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.12.3399H",
+   "params": {
+    "d": 8,
+    "n": 27,
+    "w": 12
+   },
+   "result": "reproduced",
+   "score": "3399",
+   "sha256": "0xe151d4aadf3d9b3c87fa7487df66392cd3bf76aa99a389e1c9e589f27186c39f",
+   "source": "brouwer",
+   "tableValue": "3399"
   },
   {
    "checkedOn": "2026-11-28",
