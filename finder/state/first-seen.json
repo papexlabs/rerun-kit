@@ -1,165 +1,165 @@
 {
  "lastSeen": {
   "comparator-network {\"goal\":\"median\",\"inputs\":10,\"measure\":\"depth\"}|6|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_10_24_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":10,\"measure\":\"size\"}|22|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_10_22_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":11,\"measure\":\"depth\"}|8|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_11_26_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":11,\"measure\":\"size\"}|25|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_11_25_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":12,\"measure\":\"depth\"}|7|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_12_29_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":12,\"measure\":\"size\"}|29|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_12_29_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":13,\"measure\":\"depth\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_13_33_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":13,\"measure\":\"size\"}|32|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_13_32_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":14,\"measure\":\"depth\"}|8|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_14_40_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":14,\"measure\":\"size\"}|38|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_14_38_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":15,\"measure\":\"depth\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_15_45_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":15,\"measure\":\"size\"}|41|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_15_41_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":16,\"measure\":\"depth\"}|8|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_16_49_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":16,\"measure\":\"size\"}|46|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_16_46_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":17,\"measure\":\"depth\"}|10|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_17_52_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":17,\"measure\":\"size\"}|49|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_17_49_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":18,\"measure\":\"depth\"}|10|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_18_56_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":18,\"measure\":\"size\"}|55|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_18_55_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":19,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_19_60_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":19,\"measure\":\"size\"}|58|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_19_58_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":20,\"measure\":\"depth\"}|10|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_20_64_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":20,\"measure\":\"size\"}|63|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_20_63_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":21,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_21_67_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":21,\"measure\":\"size\"}|66|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_21_66_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":22,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_22_75_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":22,\"measure\":\"size\"}|74|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_22_74_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":23,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_23_81_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":23,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_23_83_12.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":23,\"measure\":\"size\"}|77|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_23_77_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":24,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_24_84_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":24,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_24_86_11.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":24,\"measure\":\"size\"}|82|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_24_82_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":25,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_25_88_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":25,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_25_89_13.json": [
    "2026-11-29",
@@ -171,24 +171,24 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":25,\"measure\":\"size\"}|85|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_25_85_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":26,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_26_98_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":26,\"measure\":\"size\"}|94|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_26_94_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":27,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_27_103_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":27,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_27_105_13.json": [
    "2026-12-09",
@@ -196,30 +196,30 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":27,\"measure\":\"size\"}|97|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_27_97_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":28,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_109_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":28,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_111_12.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":28,\"measure\":\"size\"}|103|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_103_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":28,\"measure\":\"size\"}|104|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_28_104_14.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":29,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_29_115_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":29,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_29_116_14.json": [
    "2026-12-03",
@@ -232,40 +232,40 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":29,\"measure\":\"size\"}|106|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_29_106_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":29,\"measure\":\"size\"}|107|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_29_107_17.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":3,\"measure\":\"depth\"}|3|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_3_3_3.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":3,\"measure\":\"size\"}|3|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_3_3_3.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":30,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_30_122_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":30,\"measure\":\"size\"}|117|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_30_117_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":30,\"measure\":\"size\"}|118|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_30_118_16.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":31,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_31_127_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":31,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_31_128_14.json": [
    "2026-11-25",
@@ -273,27 +273,27 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":31,\"measure\":\"size\"}|120|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_31_120_21.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":31,\"measure\":\"size\"}|121|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_31_121_19.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":32,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_32_132_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":32,\"measure\":\"size\"}|128|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_32_128_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":33,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_33_137_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":33,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_33_138_15.json": [
    "2026-12-03",
@@ -304,9 +304,9 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":33,\"measure\":\"size\"}|131|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_33_131_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":33,\"measure\":\"size\"}|131|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_33_131_17.json": [
    "2026-12-09",
@@ -314,19 +314,19 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":34,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_34_142_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":34,\"measure\":\"size\"}|140|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_34_140_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":35,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_35_147_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":35,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_35_148_16.json": [
    "2026-12-03",
@@ -334,24 +334,24 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":35,\"measure\":\"size\"}|143|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_35_143_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":36,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_36_152_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":36,\"measure\":\"size\"}|150|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_36_150_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":37,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_37_160_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":37,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_37_165_16.json": [
    "2026-12-09",
@@ -362,14 +362,14 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":37,\"measure\":\"size\"}|153|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_37_153_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":38,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_38_171_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":38,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_38_172_15.json": [
    "2026-12-03",
@@ -377,37 +377,37 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":38,\"measure\":\"size\"}|164|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_38_164_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":39,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_39_175_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":39,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_39_177_16.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":39,\"measure\":\"size\"}|167|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_39_167_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":4,\"measure\":\"depth\"}|2|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_4_4_2.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":4,\"measure\":\"size\"}|4|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_4_4_2.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":40,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_40_181_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":40,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_40_182_15.json": [
    "2026-12-03",
@@ -415,14 +415,14 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":40,\"measure\":\"size\"}|174|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_40_174_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":41,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_41_185_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":41,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_41_192_17.json": [
    "2026-12-09",
@@ -430,14 +430,14 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":41,\"measure\":\"size\"}|177|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_41_177_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":42,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_42_193_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":42,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_42_198_16.json": [
    "2026-12-09",
@@ -445,9 +445,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":42,\"measure\":\"size\"}|190|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_42_190_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":42,\"measure\":\"size\"}|191|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_42_191_18.json": [
    "2026-12-09",
@@ -455,14 +455,14 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":43,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_43_203_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":43,\"measure\":\"size\"}|193|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_43_193_21.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":43,\"measure\":\"size\"}|194|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_43_194_21.json": [
    "2026-12-09",
@@ -470,19 +470,19 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":44,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_44_208_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":44,\"measure\":\"size\"}|202|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_44_202_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":45,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_45_211_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":45,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_45_212_18.json": [
    "2026-12-03",
@@ -493,14 +493,14 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":45,\"measure\":\"size\"}|205|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_45_205_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":46,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_46_219_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":46,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_46_221_17.json": [
    "2026-12-03",
@@ -508,14 +508,14 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":46,\"measure\":\"size\"}|216|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_46_216_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":47,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_47_227_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":47,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_47_228_18.json": [
    "2026-12-03",
@@ -528,9 +528,9 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":47,\"measure\":\"size\"}|219|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_47_219_21.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":47,\"measure\":\"size\"}|219|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_47_219_23.json": [
    "2026-12-09",
@@ -538,9 +538,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":48,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_48_233_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":48,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_48_235_17.json": [
    "2026-12-03",
@@ -548,14 +548,14 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":48,\"measure\":\"size\"}|226|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_48_226_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":49,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_49_234_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":49,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_49_245_19.json": [
    "2026-12-09",
@@ -579,24 +579,24 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":49,\"measure\":\"size\"}|229|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_49_229_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":5,\"measure\":\"depth\"}|5|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_5_7_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":5,\"measure\":\"size\"}|7|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_5_7_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":50,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_50_256_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":50,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_50_258_18.json": [
    "2026-12-09",
@@ -609,9 +609,9 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":50,\"measure\":\"size\"}|245|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_50_245_22.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":50,\"measure\":\"size\"}|245|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_50_245_23.json": [
    "2026-12-09",
@@ -619,9 +619,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":51,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_51_257_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":51,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_51_258_19.json": [
    "2026-12-09",
@@ -640,9 +640,9 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":51,\"measure\":\"size\"}|248|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_51_248_25.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":51,\"measure\":\"size\"}|248|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_51_248_26.json": [
    "2026-12-09",
@@ -650,9 +650,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":52,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_52_267_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":52,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_52_268_18.json": [
    "2026-12-09",
@@ -665,9 +665,9 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":52,\"measure\":\"size\"}|255|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_52_255_22.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":52,\"measure\":\"size\"}|255|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_52_255_23.json": [
    "2026-12-09",
@@ -675,9 +675,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":53,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_53_277_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":53,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_53_287_19.json": [
    "2026-11-29"
@@ -688,9 +688,9 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":53,\"measure\":\"size\"}|258|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_53_258_25.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":53,\"measure\":\"size\"}|258|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_53_258_26.json": [
    "2026-12-09",
@@ -698,9 +698,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":54,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_54_287_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":54,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_54_288_18.json": [
    "2026-12-09",
@@ -713,9 +713,9 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":54,\"measure\":\"size\"}|273|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_54_273_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":54,\"measure\":\"size\"}|274|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_54_274_20.json": [
    "2026-12-09",
@@ -723,9 +723,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":55,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_55_294_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":55,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_55_299_19.json": [
    "2026-11-29",
@@ -737,9 +737,9 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":55,\"measure\":\"size\"}|276|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_55_276_26.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":55,\"measure\":\"size\"}|277|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_55_277_23.json": [
    "2026-12-09",
@@ -747,9 +747,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":56,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_56_300_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":56,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_56_302_18.json": [
    "2026-12-09",
@@ -762,9 +762,9 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":56,\"measure\":\"size\"}|285|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_56_285_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":56,\"measure\":\"size\"}|286|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_56_286_20.json": [
    "2026-12-09",
@@ -772,9 +772,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":57,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_57_306_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":57,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_57_309_19.json": [
    "2026-12-09",
@@ -791,9 +791,9 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":57,\"measure\":\"size\"}|288|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_57_288_26.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":57,\"measure\":\"size\"}|289|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_57_289_23.json": [
    "2026-12-09",
@@ -801,9 +801,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":58,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_58_312_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":58,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_58_314_18.json": [
    "2026-12-09",
@@ -816,9 +816,9 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":58,\"measure\":\"size\"}|297|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_58_297_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":58,\"measure\":\"size\"}|298|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_58_298_20.json": [
    "2026-12-09",
@@ -826,9 +826,9 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":59,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_59_317_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":59,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_59_320_19.json": [
    "2026-12-09",
@@ -845,9 +845,9 @@
    "2026-11-28"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":59,\"measure\":\"size\"}|300|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_59_300_26.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":59,\"measure\":\"size\"}|301|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_59_301_23.json": [
    "2026-12-09",
@@ -855,19 +855,19 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":6,\"measure\":\"depth\"}|4|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_6_10_4.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":6,\"measure\":\"size\"}|10|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_6_10_4.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":60,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_60_322_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":60,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_60_324_18.json": [
    "2026-12-09",
@@ -880,14 +880,14 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":60,\"measure\":\"size\"}|311|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_60_311_24.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":61,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_61_323_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":61,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_61_330_20.json": [
    "2026-12-03",
@@ -900,14 +900,14 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":61,\"measure\":\"size\"}|314|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_61_314_27.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":62,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_62_345_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":62,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_62_350_19.json": [
    "2026-12-05",
@@ -915,14 +915,14 @@
    "2026-12-07"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":62,\"measure\":\"size\"}|325|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_62_325_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":63,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_63_351_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":63,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_63_356_20.json": [
    "2026-12-05",
@@ -930,14 +930,14 @@
    "2026-12-07"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":63,\"measure\":\"size\"}|328|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_63_328_26.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":64,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_64_358_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":64,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_64_362_19.json": [
    "2026-12-05",
@@ -945,114 +945,114 @@
    "2026-12-07"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":64,\"measure\":\"size\"}|337|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_64_337_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":7,\"measure\":\"depth\"}|6|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_7_13_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":7,\"measure\":\"size\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_7_13_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":8,\"measure\":\"depth\"}|5|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_8_16_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":8,\"measure\":\"size\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_8_16_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":9,\"measure\":\"depth\"}|7|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_9_19_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"median\",\"inputs\":9,\"measure\":\"size\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Median/Median_9_19_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":10,\"measure\":\"depth\"}|7|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_10_31_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":10,\"measure\":\"size\"}|29|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_10_29_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":11,\"measure\":\"depth\"}|8|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_11_35_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":11,\"measure\":\"size\"}|35|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_11_35_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":12,\"measure\":\"depth\"}|8|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_12_40_8.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":12,\"measure\":\"size\"}|39|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_12_39_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":13,\"measure\":\"depth\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_13_46_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":13,\"measure\":\"size\"}|45|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_13_45_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":14,\"measure\":\"depth\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_14_52_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":14,\"measure\":\"size\"}|51|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_14_51_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":15,\"measure\":\"depth\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_15_57_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":15,\"measure\":\"size\"}|56|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_15_56_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":16,\"measure\":\"depth\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_16_61_9.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":16,\"measure\":\"size\"}|60|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_16_60_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":17,\"measure\":\"depth\"}|10|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_17_73_10.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":17,\"measure\":\"depth\"}|10|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_17_74_10.json": [
    "2026-12-17",
@@ -1060,22 +1060,23 @@
    "2026-12-19"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":17,\"measure\":\"size\"}|71|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_17_71_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":18,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_18_78_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":18,\"measure\":\"size\"}|77|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_18_77_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":19,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_19_86_11.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":19,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_19_87_11.json": [
    "2026-12-20",
@@ -1083,114 +1084,114 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":19,\"measure\":\"size\"}|85|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_19_85_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":2,\"measure\":\"depth\"}|1|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_2_1_1.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":2,\"measure\":\"size\"}|1|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_2_1_1.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":20,\"measure\":\"depth\"}|11|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_20_93_11.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":20,\"measure\":\"size\"}|91|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_20_91_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":21,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_21_100_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":21,\"measure\":\"size\"}|99|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_21_99_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":22,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_22_107_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":22,\"measure\":\"size\"}|106|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_22_106_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":23,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_23_116_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":23,\"measure\":\"size\"}|114|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_23_114_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":24,\"measure\":\"depth\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_24_122_12.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":24,\"measure\":\"size\"}|120|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_24_120_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":25,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_25_131_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":25,\"measure\":\"size\"}|130|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_25_130_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":26,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_26_141_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":26,\"measure\":\"size\"}|138|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_26_138_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":27,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_27_152_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":27,\"measure\":\"size\"}|147|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_27_147_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":28,\"measure\":\"depth\"}|13|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_28_159_13.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":28,\"measure\":\"size\"}|155|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_28_155_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":29,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_29_165_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":29,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_29_166_14.json": [
    "2026-12-09",
@@ -1198,62 +1199,63 @@
    "2026-12-11"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":29,\"measure\":\"size\"}|164|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_29_164_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":3,\"measure\":\"depth\"}|3|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_3_3_3.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":3,\"measure\":\"size\"}|3|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_3_3_3.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":30,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_30_172_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":30,\"measure\":\"size\"}|172|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_30_172_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":31,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_31_180_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":31,\"measure\":\"size\"}|180|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_31_180_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":32,\"measure\":\"depth\"}|14|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_32_185_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":32,\"measure\":\"size\"}|185|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_32_185_14.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":33,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_33_199_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":33,\"measure\":\"size\"}|199|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_33_199_15.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":34,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_34_211_15.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":34,\"measure\":\"depth\"}|15|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_34_213_15.json": [
    "2026-12-20",
@@ -1261,9 +1263,9 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":34,\"measure\":\"size\"}|209|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_34_209_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":34,\"measure\":\"size\"}|209|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_34_209_17.json": [
    "2026-12-05",
@@ -1271,27 +1273,28 @@
    "2026-12-07"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":35,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_35_220_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":35,\"measure\":\"size\"}|220|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_35_220_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":36,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_36_228_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":36,\"measure\":\"size\"}|227|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_36_227_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":37,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_37_242_16.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":37,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_37_243_16.json": [
    "2026-12-20",
@@ -1299,22 +1302,22 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":37,\"measure\":\"size\"}|240|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_37_240_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":38,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_38_251_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":38,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_38_252_16.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":38,\"measure\":\"size\"}|249|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_38_249_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":38,\"measure\":\"size\"}|250|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_38_250_17.json": [
    "2026-12-03",
@@ -1322,9 +1325,9 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":39,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_39_262_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":39,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_39_263_16.json": [
    "2026-12-03",
@@ -1332,32 +1335,33 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":39,\"measure\":\"size\"}|259|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_39_259_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":4,\"measure\":\"depth\"}|3|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_4_5_3.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":4,\"measure\":\"size\"}|5|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_4_5_3.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":40,\"measure\":\"depth\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_40_269_16.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":40,\"measure\":\"size\"}|265|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_40_265_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":41,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_41_282_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":41,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_41_283_17.json": [
    "2026-12-20",
@@ -1365,9 +1369,9 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":41,\"measure\":\"size\"}|281|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_41_281_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":41,\"measure\":\"size\"}|282|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_41_282_18.json": [
    "2026-12-03",
@@ -1375,7 +1379,8 @@
    "2026-12-05"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":42,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_42_291_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":42,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_42_293_17.json": [
    "2026-12-20",
@@ -1383,7 +1388,8 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":42,\"measure\":\"size\"}|291|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_42_291_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":42,\"measure\":\"size\"}|291|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_42_291_18.json": [
    "2026-12-20",
@@ -1391,14 +1397,14 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":43,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_43_304_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":43,\"measure\":\"size\"}|302|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_43_302_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":43,\"measure\":\"size\"}|303|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_43_303_19.json": [
    "2026-12-17",
@@ -1406,17 +1412,18 @@
    "2026-12-19"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":44,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_44_311_17.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":44,\"measure\":\"size\"}|309|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_44_309_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":45,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_45_331_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":45,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_45_324_18.json": [
    "2026-12-20",
@@ -1424,9 +1431,9 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":45,\"measure\":\"size\"}|322|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_45_322_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":45,\"measure\":\"size\"}|323|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_45_323_19.json": [
    "2026-12-03",
@@ -1439,7 +1446,8 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":46,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_46_341_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":46,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_46_332_18.json": [
    "2026-12-20",
@@ -1447,12 +1455,13 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":46,\"measure\":\"size\"}|332|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_46_332_18.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":47,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_47_362_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":47,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_47_341_18.json": [
    "2026-12-20",
@@ -1460,12 +1469,13 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":47,\"measure\":\"size\"}|340|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_47_340_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":48,\"measure\":\"depth\"}|17|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_48_373_17.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":48,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_48_347_18.json": [
    "2026-12-20",
@@ -1473,12 +1483,13 @@
    "2026-12-23"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":48,\"measure\":\"size\"}|346|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_48_346_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":49,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_49_375_18.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":49,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_49_365_19.json": [
    "2026-12-20",
@@ -1501,9 +1512,9 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":49,\"measure\":\"size\"}|364|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_49_364_21.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":49,\"measure\":\"size\"}|364|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_49_364_22.json": [
    "2026-11-28",
@@ -1511,17 +1522,18 @@
    "2026-11-30"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":5,\"measure\":\"depth\"}|5|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_5_9_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":5,\"measure\":\"size\"}|9|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_5_9_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":50,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_50_387_18.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":50,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_50_378_19.json": [
    "2026-12-20",
@@ -1539,7 +1551,8 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":50,\"measure\":\"size\"}|375|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_50_375_20.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":50,\"measure\":\"size\"}|375|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_50_375_21.json": [
    "2026-12-20",
@@ -1557,7 +1570,8 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":51,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_51_401_18.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":51,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_51_389_19.json": [
    "2026-12-20",
@@ -1580,9 +1594,9 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":51,\"measure\":\"size\"}|387|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_51_387_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":51,\"measure\":\"size\"}|387|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_51_387_21.json": [
    "2026-11-23",
@@ -1593,7 +1607,8 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":52,\"measure\":\"depth\"}|18|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_52_413_18.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":52,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_52_398_19.json": [
    "2026-12-20",
@@ -1611,12 +1626,13 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":52,\"measure\":\"size\"}|395|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_52_395_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":53,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_53_415_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":53,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_53_416_19.json": [
    "2026-12-20",
@@ -1637,17 +1653,17 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":53,\"measure\":\"size\"}|410|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_53_410_22.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":53,\"measure\":\"size\"}|410|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_53_410_23.json": [
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":54,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_54_425_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":54,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_54_427_19.json": [
    "2026-12-16",
@@ -1668,14 +1684,14 @@
    "2026-11-20"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":54,\"measure\":\"size\"}|421|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_54_421_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":55,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_55_436_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":55,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_55_437_19.json": [
    "2026-12-16",
@@ -1688,9 +1704,9 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":55,\"measure\":\"size\"}|431|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_55_431_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":55,\"measure\":\"size\"}|431|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_55_431_21.json": [
    "2026-12-05",
@@ -1708,7 +1724,8 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":56,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_56_443_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":56,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_56_444_19.json": [
    "2026-12-20",
@@ -1726,12 +1743,13 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":56,\"measure\":\"size\"}|438|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_56_438_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":57,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_57_463_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":57,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_57_465_19.json": [
    "2026-12-20",
@@ -1754,7 +1772,8 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":57,\"measure\":\"size\"}|453|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_57_453_20.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":57,\"measure\":\"size\"}|453|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_57_453_22.json": [
    "2026-12-20",
@@ -1772,7 +1791,8 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":58,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_58_473_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":58,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_58_475_19.json": [
    "2026-12-20",
@@ -1790,7 +1810,8 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":58,\"measure\":\"size\"}|463|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_58_463_20.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":58,\"measure\":\"size\"}|463|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_58_463_21.json": [
    "2026-12-20",
@@ -1813,9 +1834,9 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":59,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_59_484_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":59,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_59_486_19.json": [
    "2026-12-05",
@@ -1828,9 +1849,9 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":59,\"measure\":\"size\"}|475|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_59_475_23.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":59,\"measure\":\"size\"}|476|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_59_476_20.json": [
    "2026-12-17",
@@ -1843,19 +1864,19 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":6,\"measure\":\"depth\"}|5|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_6_12_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":6,\"measure\":\"size\"}|12|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_6_12_5.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":60,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_60_491_19.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":60,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_60_493_19.json": [
    "2026-12-05",
@@ -1873,9 +1894,9 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":60,\"measure\":\"size\"}|483|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_60_483_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":60,\"measure\":\"size\"}|483|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_60_483_21.json": [
    "2026-11-23",
@@ -1883,7 +1904,8 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":61,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_61_513_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":61,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_61_497_20.json": [
    "2026-12-20",
@@ -1906,7 +1928,8 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":61,\"measure\":\"size\"}|496|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_61_496_21.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":61,\"measure\":\"size\"}|496|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_61_496_22.json": [
    "2026-12-20",
@@ -1924,7 +1947,8 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":62,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_62_522_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":62,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_62_506_20.json": [
    "2026-12-20",
@@ -1947,9 +1971,9 @@
    "2026-11-22"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":62,\"measure\":\"size\"}|506|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_62_506_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":62,\"measure\":\"size\"}|506|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_62_506_21.json": [
    "2026-12-16",
@@ -1957,7 +1981,8 @@
    "2026-12-18"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":63,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_63_537_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":63,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_63_515_20.json": [
    "2026-12-20",
@@ -1970,9 +1995,9 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":63,\"measure\":\"size\"}|515|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_63_515_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":63,\"measure\":\"size\"}|515|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_63_515_21.json": [
    "2026-11-23",
@@ -1980,7 +2005,8 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":64,\"measure\":\"depth\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_64_549_19.json": [
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":64,\"measure\":\"depth\"}|20|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_64_521_20.json": [
    "2026-12-20",
@@ -1993,9 +2019,9 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":64,\"measure\":\"size\"}|521|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_64_521_20.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":64,\"measure\":\"size\"}|521|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_64_521_21.json": [
    "2026-11-23",
@@ -2003,34 +2029,34 @@
    "2026-11-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":7,\"measure\":\"depth\"}|6|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_7_16_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":7,\"measure\":\"size\"}|16|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_7_16_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":8,\"measure\":\"depth\"}|6|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_8_19_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":8,\"measure\":\"size\"}|19|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_8_19_6.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":9,\"measure\":\"depth\"}|7|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_9_25_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "comparator-network {\"goal\":\"sort\",\"inputs\":9,\"measure\":\"size\"}|25|https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_9_25_7.json": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "constant-weight-code {\"d\":10,\"n\":12,\"w\":6}|2|no-object": [
    "2026-12-22",
@@ -7310,139 +7336,139 @@
    "2026-12-24"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":10,\"measure\":\"depth\"}|7": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":10,\"measure\":\"size\"}|29": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":11,\"measure\":\"depth\"}|8": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":11,\"measure\":\"size\"}|35": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":12,\"measure\":\"depth\"}|8": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":12,\"measure\":\"size\"}|39": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":13,\"measure\":\"depth\"}|9": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":14,\"measure\":\"depth\"}|9": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":15,\"measure\":\"depth\"}|9": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":16,\"measure\":\"depth\"}|9": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":17,\"measure\":\"depth\"}|10": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":2,\"measure\":\"depth\"}|1": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":2,\"measure\":\"size\"}|1": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":3,\"measure\":\"depth\"}|3": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":3,\"measure\":\"size\"}|3": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":4,\"measure\":\"depth\"}|3": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":4,\"measure\":\"size\"}|5": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":5,\"measure\":\"depth\"}|5": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":5,\"measure\":\"size\"}|9": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":6,\"measure\":\"depth\"}|5": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":6,\"measure\":\"size\"}|12": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":7,\"measure\":\"depth\"}|6": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":7,\"measure\":\"size\"}|16": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":8,\"measure\":\"depth\"}|6": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":8,\"measure\":\"size\"}|19": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":9,\"measure\":\"depth\"}|7": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|comparator-network {\"goal\":\"sort\",\"inputs\":9,\"measure\":\"size\"}|25": [
-   "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "proved|constant-weight-code {\"d\":4,\"n\":10,\"w\":3}|13": [
    "2026-12-22",
@@ -8035,7 +8061,8 @@
   "2026-12-21",
   "2026-12-22",
   "2026-12-23",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-25"
  ],
  "schema": "papex-finder-first-seen/v2",
  "seen": {
